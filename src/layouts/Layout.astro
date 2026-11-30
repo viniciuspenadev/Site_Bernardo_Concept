@@ -12,6 +12,7 @@ import GoogleTag from '../components/GoogleTag.astro';
 import ConversionEvents from '../components/ConversionEvents.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { site } from '../data/site';
+import { kora } from '../data/kora';
 import { seo, structuredData } from '../data/seo';
 
 interface Props {
@@ -62,5 +63,6 @@ const canonical = seo.baseUrl ? new URL(Astro.url.pathname, `${seo.baseUrl}/`).h
     <slot />
     {floatingWhatsapp && <WhatsAppFloat />}
     <ConversionEvents pageConversion={pageConversion} />
+    {kora.trackingSlug && <script is:inline async src={`${kora.url}/w/${kora.trackingSlug}`}></script>}
   </body>
 </html>
