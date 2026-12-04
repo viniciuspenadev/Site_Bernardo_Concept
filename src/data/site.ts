@@ -104,6 +104,7 @@ export const contactHref = whatsappBase;
 export const navigation = [
   { label: 'Projetos', href: '#projetos' },
   { label: 'Sobre nós', href: '#diferenciais' },
-  { label: 'Soluções', href: '#servicos' },
+  // submenu: abre o menu com as páginas e fotos de src/data/menu.ts.
+  { label: 'Soluções', href: '#servicos', submenu: true },
   { label: 'Contato', href: '#contato' },
 ];

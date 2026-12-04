@@ -121,19 +121,6 @@ const semLegenda: ObraSacada[] = [...porNome]
 
 export const sacadasObras: ObraSacada[] = [...comLegenda, ...semLegenda];
 
-/**
- * Abas de filtro do carrossel. Uma obra entra no filtro quando tem uma das etiquetas.
- * Filtro sem nenhuma obra não aparece.
- */
-export const filtrosObras = [
-  { id: 'perfil-preto', rotulo: 'Perfil preto', etiquetas: ['Perfil preto'] },
-  { id: 'perfil-branco', rotulo: 'Perfil branco', etiquetas: ['Perfil branco'] },
-  { id: 'em-l', rotulo: 'Em L e de canto', etiquetas: ['Em L', 'De canto', 'Três faces'] },
-];
-
-export const filtrosDaObra = (obra: ObraSacada) =>
-  filtrosObras.filter(filtro => filtro.etiquetas.some(etiqueta => obra.tags.includes(etiqueta))).map(filtro => filtro.id);
-
 /** Mensagem do WhatsApp quando o visitante pede um orçamento a partir de uma obra. */
 export const mensagemObra = (titulo: string) =>
   `Olá! Vim pela página de sacadas, vi a obra “${titulo}” e gostaria de um orçamento parecido.`;

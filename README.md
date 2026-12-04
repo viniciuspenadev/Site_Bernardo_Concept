@@ -30,14 +30,14 @@ A build gera o site estático em `dist/`. Não há servidor React/Next.js em pro
 - `src/data/content.ts`: textos dos destaques e os 13 serviços informados pelo cliente.
 - `src/data/sacadas.ts`: textos, orçamento guiado e dúvidas da landing page de sacadas.
 - `src/data/sacadas-obras.ts` e `src/assets/tecnoglass/sacadas/obras/`: fotos reais e legendas do portfólio de sacadas.
-- `src/components/Brand.astro`: marca tipográfica provisória; substituir pelo logotipo oficial quando recebido.
+- `src/components/Brand.astro`: logo oficial (desde 04/12/2026). Arquivos em `src/assets/tecnoglass/logo/`: `logo-b-tecnoglass-original.webp` (enviado pelo cliente, já sem fundo), `-cor.png` (recortado) e `-branco.png` (para fundos escuros: topo do cabeçalho e rodapé).
 - `src/assets/tecnoglass/`: fotografias originais da fachada e do portão, enviadas pelo cliente.
 - `src/assets/tecnoglass/hero/`: versões desktop e mobile de cada slide do hero. Proveniência de cada arquivo em `docs/HERO-IMAGENS.md`.
 - `docs/reference-images/`: arquivo das fotos da base anterior, fora dos arquivos públicos e da build.
 
 O hero ocupa toda a tela, com texto sobre a fotografia. O carrossel de projetos rola de forma contínua, em largura total, com degradê nas pontas, uma seta em cada extremidade e filtros (`CarrosselContinuo.astro`, o mesmo da página de sacadas); os produtos são intercalados automaticamente e incluem as fotos reais de sacadas. O hero inclui pele de vidro, fachada residencial e portão. Cópias visuais dos cartões, fora do leitor de tela e do Tab, permitem a volta infinita. Os prompts e arquivos estão em docs/PORTFOLIO-IMAGENS.md e docs/PELE-VIDRO-BOX.md. Abaixo estão preservadas a seção com foto e texto e a seção com imagem fixa durante a rolagem.
 
-O conteúdo agora descreve vidros, esquadrias, portões e soluções para sacadas conforme a lista enviada. Não são reutilizados preços, garantias, estatísticas, nomes de dirigentes ou contatos da empresa original. Os canais de contato aparecem automaticamente quando preenchidos em `site.ts`. Logo, contato e domínio oficiais ainda não foram fornecidos.
+O conteúdo agora descreve vidros, esquadrias, portões e soluções para sacadas conforme a lista enviada. Não são reutilizados preços, garantias, estatísticas, nomes de dirigentes ou contatos da empresa original. Os canais de contato aparecem automaticamente quando preenchidos em `site.ts`. Contato e domínio oficiais ainda não foram fornecidos.
 
 ## Contato e conversão
 
@@ -78,7 +78,7 @@ A seção da sacada usa o vídeo fornecido pelo cliente em tela cheia, com avan�
 
 ## Landing page de sacadas
 
-`/envidracamento-de-sacadas/` é a página de conversão do envidraçamento de sacadas e o destino dos anúncios desse serviço: topo com orçamento guiado em três perguntas (WhatsApp com mensagem pronta ou formulário preenchido), carrossel contínuo com fotos reais de obras (o mesmo da home) e galeria ampliada, demonstração interativa com o vídeo da sacada, etapas, dúvidas com JSON-LD `FAQPage` e o formulário da home com o serviço já marcado. Estrutura, rastreamento e pendências em [docs/LP-SACADAS.md](docs/LP-SACADAS.md). Execute `node scripts/verify-sacadas.mjs` depois da build. A análise de UI/UX do site está em [docs/ANALISE-UX.md](docs/ANALISE-UX.md).
+`/envidracamento-de-sacadas/` é a página de conversão do envidraçamento de sacadas e o destino dos anúncios desse serviço: topo com orçamento guiado em três perguntas (WhatsApp com mensagem pronta ou formulário preenchido), galeria curva em 3D com fotos reais de obras e setas para avançar e voltar (a mesma da página de Box para banheiro), demonstração interativa com o vídeo da sacada, etapas, dúvidas com JSON-LD `FAQPage` e o formulário da home com o serviço já marcado. Estrutura, rastreamento e pendências em [docs/LP-SACADAS.md](docs/LP-SACADAS.md). Execute `node scripts/verify-sacadas.mjs` depois da build. A análise de UI/UX do site está em [docs/ANALISE-UX.md](docs/ANALISE-UX.md).
 
 ## Recuperação do projeto original
 

@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { solucoesMenu } from '../data/menu';
+
+// Menu "Soluções" do cabeçalho (computador): cartão compacto que desce do item, com a foto
+// vertical à esquerda e a lista à direita. Passar o mouse (ou o foco) em um item troca a foto.
+// Abre ao passar o mouse, no clique e pelo teclado. Páginas e fotos: src/data/menu.ts.
+interface Props { allHref: string; label: string; }
+const { allHref, label } = Astro.props;
+const current = Astro.url.pathname;
+const currentIndex = Math.max(0, solucoesMenu.findIndex(item => item.href === current));
+---
+<div class="mega" data-mega>
+  <button type="button" class="nav-link mega-trigger" aria-expanded="false" aria-controls="menu-solucoes" data-mega-trigger>
+    {label}<Icon name="down" class="mega-chevron w-3.5 h-3.5" />
+  </button>
+  <div id="menu-solucoes" class="mega-panel" data-mega-panel data-open="false" hidden>
+    <div class="mega-card">
+      <div class="mega-stage" aria-hidden="true">
+        {solucoesMenu.map((item, index) => (
+          <figure class="mega-fig" data-mega-image={index} data-active={String(index === currentIndex)}>
+            <Image src={item.image} alt="" width={208} height={370} densities={[1, 2]} fit="cover" position="center" format="webp" quality={78} loading="lazy" decoding="async" />
+            <figcaption>{item.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="mega-list">
+        <p class="mega-eyebrow">Soluções Bernardo Tecnoglass</p>
+        <ul>
+          {solucoesMenu.map((item, index) => (
+            <li>
+              <a class="mega-row" href={item.href} data-mega-item={index} data-active={String(index === currentIndex)} aria-current={item.href === current ? 'page' : undefined}>
+                <span class="mega-n" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="mega-name">{item.title}</span>
+                <Icon name="expand" class="mega-go w-3.5 h-3.5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="mega-all" href={allHref}>Ver todas as soluções <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../scripts/solutions-menu.ts"></script>

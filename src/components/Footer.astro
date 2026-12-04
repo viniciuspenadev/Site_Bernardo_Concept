@@ -31,7 +31,7 @@ const tituloLocal = temEndereco ? 'Nossa Fábrica' : 'Atendimento';
     <!-- Faixa de contato -->
     <div class="flex flex-col gap-10 py-14 lg:flex-row lg:items-center lg:justify-between lg:py-16">
       <div class="max-w-sm">
-        <a href={`${prefix}#inicio`} aria-label={`${site.name} — início`} class="text-white inline-block mb-5"><Brand /></a>
+        <a href={`${prefix}#inicio`} aria-label={`${site.name} — início`} class="text-white inline-block mb-6"><Brand tone="white" class="brand-logo--footer" /></a>
         <p class="text-sm leading-relaxed text-primary-200">{site.description}</p>
       </div>
 
@@ -62,6 +62,7 @@ const tituloLocal = temEndereco ? 'Nossa Fábrica' : 'Atendimento';
         <h2 class="footer-label mb-5">Soluções</h2>
         <ul class="space-y-3 text-sm text-primary-200">
           {serviceGroups.map(grupo => <li>{'pagina' in grupo ? <a href={grupo.pagina.href} class="footer-link">{grupo.title}</a> : grupo.title}</li>)}
+          <li><a href="/box-para-banheiro/" class="footer-link">Box para banheiro</a></li>
         </ul>
       </div>
 

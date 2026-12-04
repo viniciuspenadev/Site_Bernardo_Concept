@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
+import SolutionsMenu from './SolutionsMenu.astro';
 import { navigation, site, telHref } from '../data/site';
+import { solucoesMenu } from '../data/menu';
 
 // Fora da home as ancoras precisam apontar para a home antes do fragmento.
 const prefix = Astro.url.pathname === '/' ? '' : '/';
@@ -12,9 +15,11 @@ const links = navigation.map(link => ({ ...link, href: `${prefix}${link.href}` }
     <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-2 flex-1">
       {links.slice(0, 2).map(link => <a class="nav-link" href={link.href}>{link.label}</a>)}
     </nav>
-    <a href={`${prefix}#inicio`} aria-label={`${site.name} — início`} class="shrink-0"><Brand /></a>
+    <a href={`${prefix}#inicio`} aria-label={`${site.name} — início`} class="shrink-0"><Brand tone="auto" eager /></a>
     <nav aria-label="Navegação complementar" class="hidden lg:flex items-center justify-end gap-2 flex-1">
-      {links.slice(2).map(link => <a class="nav-link" href={link.href}>{link.label}</a>)}
+      {links.slice(2).map(link => 'submenu' in link
+        ? <SolutionsMenu label={link.label} allHref={link.href} />
+        : <a class="nav-link" href={link.href}>{link.label}</a>)}
       <a class="header-phone" href={telHref} aria-label={`Ligar para a ${site.name}: ${site.phoneDisplay}`}><Icon name="phone" class="w-4 h-4" />{site.phoneDisplay}</a>
     </nav>
     <div class="flex lg:hidden items-center gap-1">
@@ -28,8 +33,23 @@ const links = navigation.map(link => ({ ...link, href: `${prefix}${link.href}` }
     <Brand />
     <button id="menu-close" type="button" aria-label="Fechar menu" class="p-3 -mr-3 rounded-full hover:bg-primary-50"><Icon name="close" class="w-6 h-6" /></button>
   </div>
-  <nav aria-label="Navegação mobile" class="flex flex-col gap-6 px-8 pt-16">
-    {links.map((link, index) => <a href={link.href} class="flex items-baseline gap-5 text-3xl font-serif"><span class="text-xs font-sans text-primary-500">0{index + 1}</span>{link.label}</a>)}
+  <nav aria-label="Navegação mobile" class="flex flex-col gap-6 px-8 pt-16 pb-12">
+    {links.map((link, index) => 'submenu' in link ? (
+      <details class="mobile-sub">
+        <summary class="flex items-baseline gap-5 text-3xl font-serif"><span class="text-xs font-sans text-primary-500">0{index + 1}</span>{link.label}<Icon name="down" class="mobile-sub-chevron w-5 h-5" /></summary>
+        <ul class="mobile-sub-list">
+          {solucoesMenu.map(item => (
+            <li>
+              <a href={item.mobileHref ?? item.href} class="mobile-sub-item" aria-current={item.href === Astro.url.pathname ? 'page' : undefined}>
+                <Image src={item.image} alt="" width={128} format="webp" quality={75} loading="lazy" decoding="async" class="mobile-sub-thumb" style={`object-position: ${item.position ?? '50% 50%'}`} />
+                <span><span class="mobile-sub-title">{item.title}</span><span class="mobile-sub-desc">{item.description}</span></span>
+              </a>
+            </li>
+          ))}
+          <li><a href={link.href} class="mobile-sub-all">Ver todas as soluções<Icon name="arrow" class="w-4 h-4" /></a></li>
+        </ul>
+      </details>
+    ) : <a href={link.href} class="flex items-baseline gap-5 text-3xl font-serif"><span class="text-xs font-sans text-primary-500">0{index + 1}</span>{link.label}</a>)}
     <a href={telHref} class="mt-6 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-primary-900"><Icon name="phone" class="w-5 h-5" />{site.phoneDisplay}</a>
   </nav>
 </dialog>

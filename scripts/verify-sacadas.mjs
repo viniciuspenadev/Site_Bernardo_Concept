@@ -42,21 +42,23 @@ assert.ok(html.includes('data-sticky-trigger') && html.includes('data-sticky-sto
 assert.match(html, /<option value="Envidraçamento de sacada" selected>/, 'Formulário com o serviço já marcado');
 assert.ok(html.includes('id="form-orcamento"'), 'Formulário de orçamento presente');
 
-// Portfólio: um cartão por arquivo da pasta de obras, cada um com alt e versão grande na build.
-// As cópias do carrossel infinito são criadas no navegador e não aparecem no HTML estático.
+// Portfólio: galeria curva (CurvedProjectGallery), a mesma do Box. As fotos vão num JSON que o
+// navegador lê para montar a faixa: uma por arquivo da pasta de obras, cada uma com alt, fotos
+// na build, mensagem própria do WhatsApp e o nome usado no evento do GA4.
 const pastaObras = join('src', 'assets', 'tecnoglass', 'sacadas', 'obras');
 const arquivosObras = readdirSync(pastaObras).filter(nome => /\.(jpe?g|png|webp)$/i.test(nome));
-const obras = [...html.matchAll(/<a\b[^>]*class="lp-obra-card"[^>]*>[\s\S]*?<\/a>/g)].map(match => match[0]);
+const reelJson = html.match(/<script\b[^>]*data-reel-projects[^>]*>([\s\S]*?)<\/script>/)?.[1];
+assert.ok(reelJson, 'Galeria curva das obras presente');
+const obras = JSON.parse(reelJson);
 assert.equal(obras.length, arquivosObras.length, `Obras na página (${obras.length}) ≠ fotos na pasta (${arquivosObras.length})`);
 for (const obra of obras) {
-  const grande = obra.match(/href="([^"]+)"/)?.[1];
-  assert.ok(grande && existsSync(join(directory, grande)), `Foto grande ausente na build: ${grande}`);
-  assert.match(obra, /<img[^>]*alt="[^"]{10,}"/, 'Toda foto de obra precisa de alt descritivo');
-  assert.match(obra, /data-whatsapp="https:\/\/wa\.me\/5511997872634\?text=[^"]+"/, 'Toda obra leva a mensagem própria do WhatsApp');
+  for (const foto of [obra.src, obra.bandSrc]) assert.ok(foto && existsSync(join(directory, foto)), `Foto ausente na build: ${foto}`);
+  assert.ok((obra.alt ?? '').length >= 10, 'Toda foto de obra precisa de alt descritivo');
+  assert.match(obra.contact, /^https:\/\/wa\.me\/5511997872634\?text=.+/, 'Toda obra leva a mensagem própria do WhatsApp');
+  assert.ok(obra.slug, 'Toda obra tem nome para o evento do GA4');
 }
-assert.ok(html.includes('data-lightbox'), 'Galeria ampliada presente');
-assert.ok(html.includes('data-carrossel') && html.includes('data-carrossel-anterior') && html.includes('data-carrossel-proxima'), 'Carrossel contínuo com as setas das pontas');
-assert.equal((html.match(/<div\b[^>]*\sdata-carrossel-slide\b[^>]*>/g) || []).length, arquivosObras.length, 'Um cartão do carrossel por obra');
+assert.ok(html.includes('data-reel-prev') && html.includes('data-reel-next'), 'Galeria com as setas das pontas');
+assert.ok(html.includes('data-reel-event="obra_sacada_abrir"'), 'Abrir uma obra é registrado no GA4');
 assert.ok(home.includes('data-carrossel-slide') && /data-filtros="sacadas"/.test(home), 'Carrossel da home com as obras de sacada');
 assert.ok(html.includes('data-servico="sacadas-obras"') && html.includes('data-servico="sacadas-obra"'), 'CTAs do portfólio rastreados');
 

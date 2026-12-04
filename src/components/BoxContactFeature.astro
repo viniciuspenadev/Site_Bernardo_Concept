@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import WhatsAppCta from './WhatsAppCta.astro';
+import scene from '../assets/tecnoglass/box-cta-perspectiva-v1.png';
+---
+<section id="fale-sobre-seu-box" class="box-contact-feature" aria-labelledby="box-contact-feature-title">
+  <div class="box-wrap box-contact-feature-layout">
+    <figure class="box-contact-feature-art">
+      <Image src={scene} alt="Composição de um box de vidro luxuoso em perspectiva, com perfis escuros, pedra clara e nicho iluminado, ultrapassando a moldura do ambiente" format="webp" widths={[480,800,1120]} sizes="(min-width: 1440px) 690px, (min-width: 900px) 50vw, 100vw" quality={90} loading="lazy" class="box-contact-feature-image" />
+    </figure>
+    <div class="box-contact-feature-copy">
+      <p class="box-kicker">Pensado para o seu espaço</p>
+      <h2 id="box-contact-feature-title">Um box à altura<br /><em>do seu banheiro.</em></h2>
+      <p class="box-contact-feature-lead">Transparência, proporção e acabamentos que valorizam o ambiente. O seu box pode ser o detalhe que transforma a experiência do banheiro.</p>
+      <p>Conte o que você imagina. Nossa equipe ajuda a encontrar a abertura, os perfis e a composição que fazem sentido para o seu espaço.</p>
+      <WhatsAppCta servico="box-perspectiva-contato" message="Olá! Vi o box em destaque no site e gostaria de conversar sobre um projeto para o meu banheiro." label="Fale conosco" />
+    </div>
+  </div>
+</section>
+<style>
+ .box-contact-feature { background:var(--box-soft); padding-block:72px 84px; }
+ .box-contact-feature-layout { display:grid; grid-template-columns:1.12fr .88fr; gap:7%; align-items:center; }
+ .box-contact-feature-art { width:calc(100% + 48px); margin-left:-24px; }
+ .box-contact-feature-art :global(img) { display:block; width:100%; height:auto; }
+ .box-contact-feature-copy { max-width:480px; padding-block:28px; }
+ .box-contact-feature-copy .box-kicker { margin-bottom:26px; }
+ .box-contact-feature-copy > p:not(.box-kicker) { font-size:16px; line-height:1.85; color:var(--box-muted); margin-top:22px; }
+ .box-contact-feature-copy > .box-contact-feature-lead { margin-top:30px; }
+ .box-contact-feature-copy :global(.wa-cta) { margin-top:34px; min-height:54px; }
+ @media(min-width:1440px) { .box-contact-feature-copy h2 { font-size:52px; } }
+ @media(min-width:900px) and (max-width:1100px) {
+  .box-contact-feature-layout { gap:5%; grid-template-columns:1.05fr .95fr; }
+  .box-contact-feature-art { width:calc(100% + 32px); margin-left:-16px; }
+ }
+ @media(max-width:899px) {
+  .box-contact-feature { padding-block:36px 64px; }
+  .box-contact-feature-layout { grid-template-columns:1fr; gap:16px; }
+  .box-contact-feature-art { width:calc(100% + 24px); max-width:620px; margin-inline:-12px; justify-self:center; }
+  .box-contact-feature-copy { width:100%; max-width:560px; margin-inline:auto; padding:0; }
+ }
+ @media(max-width:479px) {
+  .box-contact-feature-copy .box-kicker { font-size:10px; margin-bottom:20px; }
+  .box-contact-feature-copy > p:not(.box-kicker) { font-size:16px; }
+  .box-contact-feature-copy :global(.wa-cta) { margin-top:28px; }
+ }
+</style>

@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroPhoto from '../components/HeroPhoto.astro';
+import WhatsAppCta from '../components/WhatsAppCta.astro';
+import CurvedProjectGallery from '../components/CurvedProjectGallery.astro';
+import BoxContactFeature from '../components/BoxContactFeature.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import premium from '../assets/tecnoglass/portfolio/box-premium-v1.png';
+import heroWide from '../assets/tecnoglass/hero/box-ambiente-desktop-v1.png';
+import madeira from '../assets/tecnoglass/portfolio/box-madeira-v1.png';
+import neutro from '../assets/tecnoglass/portfolio/box-neutro-v1.png';
+import { site, whatsappLink } from '../data/site';
+import { seo } from '../data/seo';
+import { boxPath, boxSeo, boxQuestions } from '../data/box';
+import '../styles/box.css';
+const contact = whatsappLink('Olá! Vi a página de box para banheiro e gostaria de conversar sobre o meu projeto.');
+// Galeria só com fotos reais de box (as duas que o cliente enviou, em versão aprimorada).
+// box-premium-v1 é imagem gerada: fica no topo do mobile, não na galeria.
+// NOVAS FOTOS DE OBRA: importar o arquivo e acrescentar um item aqui.
+const references = [
+  { image: madeira, title: 'Contraste e textura', tag: '01 / Acolhedor', description: 'O vidro encontra os tons amadeirados. Os perfis escuros desenham a área do banho e acompanham os detalhes do ambiente.', alt: 'Box de vidro com perfis pretos em banheiro com revestimento amadeirado', note: 'Foto aprimorada' },
+  { image: neutro, title: 'Leveza em tons neutros', tag: '02 / Essencial', description: 'Uma composição de vidro transparente e revestimentos claros. Linhas que delimitam a área do banho sem esconder o restante do banheiro.', alt: 'Box transparente com perfis pretos em banheiro de revestimentos neutros', note: 'Foto aprimorada' },
+];
+const gallery = references.map(item => ({ ...item, contact: whatsappLink(`Olá! Gostei da referência de box “${item.title}” e quero conversar sobre uma solução para o meu banheiro.`) }));
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Service', name: 'Box para banheiro', description: boxSeo.description, areaServed: { '@type': 'AdministrativeArea', name: site.serviceArea }, provider: seo.baseUrl ? { '@id': `${seo.baseUrl}/#localbusiness` } : { '@type': 'Organization', name: site.name }, ...(seo.baseUrl ? {url: `${seo.baseUrl}${boxPath}`} : {}) },
+  { '@type': 'FAQPage', mainEntity: boxQuestions.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) },
+] };
+---
+<Layout title={boxSeo.title} description={boxSeo.description} floatingWhatsapp={false}>
+  <Navbar />
+  <main id="conteudo" class="box-page">
+    <section class="box-hero" aria-labelledby="box-hero-title">
+      <HeroPhoto desktop={heroWide} mobile={premium} alt="Inspiração de banheiro com box transparente, perfis pretos e nicho iluminado" eager />
+      <div class="hero-shade absolute inset-0" aria-hidden="true"></div>
+      <div class="box-hero-content container mx-auto px-6 lg:px-12">
+        <div class="box-hero-copy">
+          <h1 id="box-hero-title">Box para banheiro.<br /><em>Vidro que valoriza<br />o seu espaço.</em></h1>
+          <p class="box-lead">Transparência, acabamento e uma composição que combina com o seu banheiro. Conheça as referências e fale com a nossa equipe na Grande São Paulo.</p>
+          <div class="box-actions"><WhatsAppCta servico="box-topo" message="Olá! Vi a página de box para banheiro e gostaria de um orçamento." label="Pedir orçamento" variant="light" /></div>
+        </div>
+      </div>
+    </section>
+    <section id="inspiracoes" class="box-gallery" aria-labelledby="box-gallery-title">
+      <div class="box-wrap box-reel-heading"><p class="box-kicker">Olhe mais de perto</p><h2 id="box-gallery-title">Qual atmosfera<br /><em>combina com você?</em></h2></div>
+      <CurvedProjectGallery projects={gallery} servico="box-inspiracao" />
+    </section>
+    <section id="seu-box" class="box-project box-wrap" aria-labelledby="box-project-title">
+      <div class="box-project-intro"><p class="box-kicker">Vamos trazer para o seu espaço?</p><h2 id="box-project-title">Seu banheiro.<br /><em>Seu ponto de partida.</em></h2><p>Conte um pouco do que você imagina. Suas escolhas acompanham a mensagem para a nossa equipe no WhatsApp.</p><p class="box-project-note">Tem uma foto ou as medidas aproximadas?<br />Envie na conversa. Isso ajuda a entender o ambiente.</p></div>
+      <form class="box-project-form" data-box-form>
+        <fieldset><legend><span>01</span> Em que momento está o seu projeto?</legend><div class="box-radio-row"><label><input type="radio" name="momento" value="Instalação nova" checked /><span>Instalação nova</span></label><label><input type="radio" name="momento" value="Trocar o box atual" /><span>Trocar o box atual</span></label></div></fieldset>
+        <div class="box-field"><label for="box-abertura"><span>02</span> Qual abertura você imagina?</label><select id="box-abertura" name="abertura"><option>Quero orientação da equipe</option><option>De correr</option><option>De abrir</option></select><small>A solução será confirmada conforme o espaço disponível.</small></div>
+        <div class="box-field"><label for="box-cidade"><span>03</span> Em qual cidade será a instalação?</label><input id="box-cidade" name="cidade" type="text" maxlength="80" placeholder="Ex.: Santo André" autocomplete="address-level2" /></div>
+        <a class="box-button" href={contact} data-box-quote data-servico="box-projeto" target="_blank" rel="noopener"><WhatsAppIcon class="w-5 h-5" />Conversar sobre meu projeto <span aria-hidden="true">↗</span></a>
+        <p class="box-small">Você será direcionado ao WhatsApp. O envio da mensagem é feito por você.</p>
+      </form>
+    </section>
+    <BoxContactFeature />
+    <section id="duvidas" class="box-faq box-wrap"><div><p class="box-kicker">Antes de escolher</p><h2>Uma boa escolha<br />começa com <em>clareza.</em></h2></div><div>{boxQuestions.map(item => <details><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div></section>
+    <section class="box-final"><div class="box-wrap"><p class="box-kicker">Bernardo Tecnoglass · Grande São Paulo</p><h2>Vamos imaginar<br /><em>o seu novo banheiro?</em></h2><a class="box-button box-button-light" href={contact} target="_blank" rel="noopener" data-servico="box-final"><WhatsAppIcon class="w-5 h-5" />Fale com a Bernardo Tecnoglass <span aria-hidden="true">↗</span></a><a class="box-other" href="/envidracamento-de-sacadas/">Conheça também nossas soluções para sacadas →</a></div></section>
+  </main>
+  <Footer />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+</Layout>
+<script src="../scripts/box.ts"></script>

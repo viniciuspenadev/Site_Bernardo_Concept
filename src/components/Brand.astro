@@ -1,5 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
-interface Props { class?: string; }
+import logoCor from '../assets/tecnoglass/logo/logo-b-tecnoglass-cor.png';
+import logoBranco from '../assets/tecnoglass/logo/logo-b-tecnoglass-branco.png';
+
+// Logo oficial (original em assets/tecnoglass/logo/logo-b-tecnoglass-original.webp).
+// tone="color": fundos claros. tone="white": fundos escuros, onde o azul-escuro do "B" perde contraste.
+// tone="auto": cabeçalho; branco sobre a foto do topo e colorido quando o fundo fica branco na rolagem.
+interface Props { class?: string; tone?: 'auto' | 'color' | 'white'; eager?: boolean; }
+const { class: className, tone = 'color', eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
 ---
-<span class:list={['brand-wordmark', Astro.props.class]} aria-label={site.name}><span class="brand-prefix">Bernardo</span><span>Tecnoglass</span></span>
+<span class:list={['brand-logo', `brand-logo--${tone}`, className]} role="img" aria-label={site.name}>
+  {tone !== 'white' && <Image src={logoCor} alt="" width={200} densities={[1, 2]} format="webp" quality={90} loading={loading} decoding="async" class="brand-logo-color" />}
+  {tone !== 'color' && <Image src={logoBranco} alt="" width={200} densities={[1, 2]} format="webp" quality={90} loading={loading} decoding="async" class="brand-logo-white" />}
+</span>

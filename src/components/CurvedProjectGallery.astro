@@ -1,0 +1,125 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+// Galeria curva em 3D (faixa de fotos girando). Usada no Box para banheiro e nas obras de
+// sacadas. Passar o mouse mostra a foto maior; o clique abre a foto ampliada com o botão
+// do WhatsApp. Cada página monta o próprio link de contato de cada foto. As setas são as
+// mesmas do carrossel da home (.carrossel-seta em global.css): cada clique desliza uma foto.
+interface Project {
+  image: ImageMetadata;
+  title: string;
+  alt: string;
+  /** Link do botão da foto ampliada (WhatsApp com a mensagem da foto). */
+  contact: string;
+  /** Texto curto da foto ampliada (aparece no formato "photo"). */
+  text?: string;
+  /** Identificador da foto enviado ao GA4 quando ela é aberta (ver openEvent). */
+  slug?: string;
+  /** Enquadramento da foto na faixa curva, como o object-position: '40% 50%'. */
+  position?: string;
+}
+interface Props {
+  projects: Project[];
+  /** data-servico do botão do WhatsApp (relatório de conversões). */
+  servico: string;
+  /**
+   * 'story': foto ampliada vertical (9:16) com o texto por cima, como no Box.
+   * 'photo': foto inteira, no formato original, com o texto embaixo (fotos deitadas de obra).
+   */
+  shape?: 'story' | 'photo';
+  label?: string;
+  kicker?: string;
+  ctaLabel?: string;
+  /** Evento do GA4 disparado ao abrir uma foto, com { obra: slug }. */
+  openEvent?: string;
+}
+const {
+  projects, servico, shape = 'story', label = 'Galeria interativa de ambientes',
+  kicker = 'Bernardo Tecnoglass', ctaLabel = 'Gostei desta inspiração', openEvent,
+} = Astro.props;
+const photos = await Promise.all(projects.map(async project => {
+  const { width, height } = project.image;
+  // A faixa recebe a foto inteira (até 1171 px de altura) e o script recorta conforme `position`.
+  const bandHeight = Math.min(height, 1171);
+  const bandWidth = Math.round(bandHeight * width / height);
+  return {
+    ...project,
+    band: await getImage({ src: project.image, width: bandWidth, height: bandHeight, format: 'webp', quality: 85 }),
+    detail: await getImage({ src: project.image, width: Math.min(width, 1080), format: 'webp', quality: 90 }),
+  };
+}));
+const reelProjects = photos.map(project => ({
+  src: project.detail.src, bandSrc: project.band.src, bandRatio: project.image.width / project.image.height,
+  ratio: project.image.width / project.image.height, position: project.position, title: project.title,
+  alt: project.alt, contact: project.contact, text: project.text, slug: project.slug,
+}));
+---
+<div class="project-reel" data-project-reel data-reel-event={openEvent}>
+  <div class="project-reel-stage" data-reel-stage hidden role="group" aria-label={label}><div class="project-reel-band" data-reel-band></div></div>
+  <button type="button" class="carrossel-seta carrossel-seta-anterior project-reel-arrow" data-reel-prev aria-label="Voltar a galeria" hidden><Icon name="left" class="w-6 h-6" /></button>
+  <button type="button" class="carrossel-seta carrossel-seta-proxima project-reel-arrow" data-reel-next aria-label="Avançar a galeria" hidden><Icon name="right" class="w-6 h-6" /></button>
+  <script is:inline type="application/json" data-reel-projects set:html={JSON.stringify(reelProjects).replace(/</g, '\\u003c')} />
+  <noscript><div class="project-reel-fallback">{photos.map(project => <a href={project.detail.src}><img src={project.band.src} alt={project.alt} width={project.band.attributes.width} height={project.band.attributes.height} style={project.position ? `object-position:${project.position}` : undefined} loading="lazy" /></a>)}</div></noscript>
+  <div class="project-reel-preview" data-reel-preview hidden aria-hidden="true"><img data-reel-preview-image alt="" draggable="false" /><div><span data-reel-preview-title></span><small>Clique para ampliar</small></div></div>
+  <dialog class="project-reel-dialog" data-reel-dialog data-shape={shape} aria-labelledby="reel-dialog-title">
+    <button class="project-reel-close" type="button" data-reel-close aria-label="Fechar foto">×</button>
+    <img data-reel-detail-image alt="" />
+    <div class="project-reel-detail">
+      <p class="project-reel-kicker">{kicker}</p>
+      <h3 id="reel-dialog-title" data-reel-title></h3>
+      <p class="project-reel-text" data-reel-text hidden></p>
+      <a class="project-reel-cta" data-reel-contact data-servico={servico} target="_blank" rel="noopener">{ctaLabel}</a>
+    </div>
+  </dialog>
+</div>
+<script src="../scripts/project-reel.ts"></script>
+<style>
+ /* As cores vêm do Box quando a galeria está lá (--box-*); nas outras páginas, valem os padrões. */
+ .project-reel { --reel-ink:var(--box-ink,#0a3560); --reel-blue:var(--box-blue,#004a8f); --reel-line:var(--box-line,#e2e8f0); --reel-sky:var(--box-sky,#e0effe); position:relative; overflow:hidden; }
+ .project-reel-arrow { top:50%; }
+ .project-reel-arrow[hidden] { display:none; }
+ .project-reel-fallback { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:1200px; margin-inline:auto; padding-inline:24px; }
+ .project-reel-fallback img { width:100%; height:auto; aspect-ratio:.82; object-fit:cover; border-radius:18px; }
+ .project-reel-stage { height:480px; position:relative; container-type:size; }
+ .project-reel-band { position:absolute; inset:0; perspective:var(--reel-perspective); perspective-origin:50% 50%; mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
+ .project-reel-band :global(.reel-tile) { position:absolute; left:calc(50% - var(--tile-width) / 2); top:calc(50% - var(--tile-height) / 2); width:var(--tile-width); height:var(--tile-height); transform-style:preserve-3d; animation:reel-orbit var(--duration) linear var(--delay) infinite; padding:0; border:0; background:none; cursor:zoom-in; }
+ .project-reel-band :global(.reel-strip) { position:absolute; top:0; height:var(--tile-height); background-repeat:no-repeat; backface-visibility:hidden; }
+ .project-reel[data-paused='true'] :global(.reel-tile) { animation-play-state:paused; }
+ .project-reel :is(a,button):focus-visible { outline:3px solid var(--reel-blue); outline-offset:4px; }
+ .project-reel-preview { position:fixed; z-index:80; aspect-ratio:9/16; border-radius:22px; overflow:hidden; background:var(--reel-ink); color:white; box-shadow:0 24px 80px #02101b60,0 0 0 1px #ffffff60; cursor:zoom-in; animation:reel-expand .24s ease-out both; }
+ .project-reel-preview[hidden] { display:none; }
+ .project-reel-preview > img { width:100%; height:100%; object-fit:cover; }
+ .project-reel-preview > div { position:absolute; inset:55% 0 0; display:flex; flex-direction:column; justify-content:flex-end; padding:28px 24px; background:linear-gradient(transparent,#02101be6); pointer-events:none; }
+ .project-reel-preview span { font-family:var(--font-serif); font-size:28px; line-height:1.15; }
+ .project-reel-preview small { margin-top:12px; font-size:12px; letter-spacing:.04em; color:#e0effe; }
+ .project-reel-dialog { padding:0; border:0; border-radius:24px; width:min(480px,calc(100vw - 32px),calc(90svh * 9 / 16)); aspect-ratio:9/16; max-width:none; max-height:none; margin:auto; background:var(--reel-ink); color:white; overflow:hidden; }
+ .project-reel-dialog[open] { display:block; animation:reel-expand .25s ease-out both; }
+ .project-reel-dialog::backdrop { background:rgb(2 16 27 / .8); backdrop-filter:blur(6px); }
+ .project-reel-dialog > img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+ .project-reel-close { position:absolute; right:16px; top:16px; width:44px; height:44px; border-radius:50%; background:white; border:1px solid var(--reel-line); color:var(--reel-ink); font-size:30px; z-index:1; }
+ .project-reel-detail { position:absolute; inset:auto 0 0; padding:80px 28px 28px; background:linear-gradient(transparent,#02101bf2); }
+ .project-reel-kicker { font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#e0effe; margin-bottom:12px; }
+ .project-reel-detail h3 { font-family:var(--font-serif); font-size:32px; line-height:1.15; }
+ .project-reel-text { margin-top:10px; font-size:15px; line-height:1.55; color:rgb(255 255 255 / .82); }
+ .project-reel-text[hidden] { display:none; }
+ .project-reel-cta { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; margin-top:22px; padding:16px 28px; background:white; color:var(--reel-ink); border:1px solid transparent; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; transition:background .2s; }
+ .project-reel-cta:hover { background:var(--reel-sky); }
+ /* Formato "photo": a foto aparece inteira, no formato dela, e o texto fica embaixo. */
+ .project-reel-dialog[data-shape='photo'] { aspect-ratio:auto; width:min(1000px,calc(100vw - 32px),calc((88svh - 250px) * var(--reel-ratio,.75))); min-width:min(340px,calc(100vw - 32px)); max-height:calc(100svh - 24px); overflow-y:auto; overscroll-behavior:contain; }
+ .project-reel-dialog[data-shape='photo'] > img { position:static; height:auto; aspect-ratio:var(--reel-ratio,.75); }
+ .project-reel-dialog[data-shape='photo'] .project-reel-detail { position:static; padding:22px 26px 26px; background:none; }
+ .project-reel-dialog[data-shape='photo'] h3 { font-size:26px; }
+ .project-reel-dialog[data-shape='photo'] .project-reel-cta { margin-top:18px; }
+ @keyframes reel-expand { from {opacity:0; transform:translateY(8px) scale(.94)} to {opacity:1; transform:translateY(0) scale(1)} }
+ @media(max-width:767px) {
+  .project-reel-stage { height:310px; }
+  .project-reel-detail { padding:68px 22px 24px; }
+  .project-reel-detail h3 { font-size:28px; }
+  .project-reel-dialog[data-shape='photo'] .project-reel-detail { padding:18px 20px 22px; }
+  .project-reel-dialog[data-shape='photo'] h3 { font-size:22px; }
+  .project-reel-dialog[data-shape='photo'] .project-reel-cta { width:100%; }
+ }
+ @media(prefers-reduced-motion:reduce) { .project-reel-band :global(.reel-tile) { animation-play-state:paused; } .project-reel-preview,.project-reel-dialog[open] { animation:none; } }
+</style>

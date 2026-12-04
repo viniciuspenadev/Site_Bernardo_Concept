@@ -12,7 +12,7 @@ ponto, mas nunca é obrigado a passar por todos.
 | --- | --- | --- |
 | Topo | — | H1 com serviço e região, igual à busca e ao anúncio. Três compromissos que o site já publica, WhatsApp e telefone. |
 | Orçamento guiado | `#orcamento-guiado` | Três perguntas, resumo e envio pelo WhatsApp com a mensagem pronta, ou formulário já preenchido. Fica ao lado do texto no desktop e logo abaixo no celular. |
-| Obras entregues | `#obras` | Carrossel de rolagem contínua com fotos reais, o mesmo da home (`CarrosselContinuo`): abas de filtro, cartões `ProjectCard`, largura total com degradê nas pontas e uma seta em cada extremidade. Cada foto abre a galeria ampliada, com o botão "Quero uma assim", que cita a obra na mensagem do WhatsApp. |
+| Obras entregues | `#obras` | Galeria curva em 3D com fotos reais, a mesma da página de Box (`CurvedProjectGallery`): faixa girando na largura toda, com degradê nas pontas. Passar o mouse mostra a foto maior; o clique abre a foto inteira com o texto da obra e o botão "Quero uma assim", que cita a obra na mensagem do WhatsApp. |
 | Demonstração | `#demonstracao` | O vídeo da home, agora controlado pelo visitante: arrastar a cena, o controle ou o botão abre e fecha a sacada. Não prende a rolagem. |
 | Como funciona | `#como-funciona` | Quatro etapas e o aviso sobre o padrão do condomínio, a dúvida mais comum. |
 | Manutenção e acústica | `#manutencao` | Os outros dois serviços de sacada, cada um com a sua mensagem de WhatsApp. |
@@ -35,8 +35,7 @@ aparece depois do topo e some ao chegar no formulário, para não cobrir os camp
 | Estilos (classes `lp-`) | `src/styles/sacadas.css` |
 | Assistente | `src/scripts/quote-wizard.ts` e `src/scripts/quote-message.ts` |
 | Demonstração | `src/scripts/balcony-slider.ts` |
-| Carrossel (o mesmo da home) | `src/components/CarrosselContinuo.astro`, `src/scripts/carrossel-continuo.ts` e `.carrossel` em `src/styles/global.css` |
-| Galeria das obras | `src/scripts/obras-lightbox.ts` |
+| Galeria das obras (a mesma do Box) | `src/components/CurvedProjectGallery.astro` e `src/scripts/project-reel.ts` |
 | JSON-LD `Service` + `FAQPage` | `sacadasStructuredData` em `src/data/seo.ts` |
 | Página | `src/pages/envidracamento-de-sacadas.astro` |
 
@@ -80,7 +79,7 @@ Eventos só de GA4, sem conversão, para medir o funil do assistente:
 
 Sugestão: uma exploração de funil no GA4 com início → resumo → `contato_whatsapp` com
 `servico = sacadas-guiado`. O `obra_sacada_abrir` mostra quais fotos mais atraem atenção:
-boas candidatas ao início do carrossel.
+boas candidatas ao início da galeria.
 
 ## Regras de conteúdo
 
@@ -126,33 +125,27 @@ no dia da instalação, ainda com os adesivos nos vidros, e o texto da seção d
 legendas descrevem só o que aparece na foto, sem endereço, bairro ou nome de prédio.
 
 Para incluir uma obra, salve a foto na pasta e acrescente a legenda em
-`src/data/sacadas-obras.ts`; o carrossel segue a ordem da lista, e as etiquetas definem a
-etiqueta do cartão (a primeira) e os filtros em que a obra entra. Uma foto salva sem legenda
+`src/data/sacadas-obras.ts`; a galeria segue a ordem da lista (as etiquetas também alimentam
+o carrossel da home). Uma foto salva sem legenda
 entra no fim da galeria com texto genérico, e uma legenda que aponte para arquivo inexistente
 interrompe a build com o nome do arquivo, para nenhum erro de digitação passar despercebido.
-O cartão usa recorte vertical 3:4, como na home (ajustável por foto em `posicao`); a galeria
-mostra a foto inteira.
+Na faixa curva a foto aparece recortada na vertical (ajustável por foto em `posicao`); ao
+clicar, ela abre inteira, no formato original.
 
-### Carrossel
+### Galeria curva
 
-O mesmo componente da home (`CarrosselContinuo`), para os dois ficarem iguais:
+A mesma da página de Box para banheiro (`CurvedProjectGallery`), com `shape="photo"`:
 
-- Rolagem contínua, sem encaixe nem parada entre cartões: um cartão a cada 10 s
-  (`segundosPorCartao`), cerca de 45 px/s no desktop. Partidas e paradas são suaves.
-- Largura total da tela, com degradê nas duas pontas (máscara): os cartões surgem e somem
-  dentro da página. Uma seta em cada extremidade desliza um cartão; não há botão de pausa.
-- Arrastar com o mouse ou deslizar com o dedo move o trilho, com inércia; o fim de um
-  arraste não vira clique (não abre a galeria por engano).
-- Volta infinita: cópias dos cartões antes e depois dos originais, fora do leitor de tela e
-  do Tab. Clicar numa cópia abre a obra original na galeria. Pelo teclado, o cartão que
-  recebe foco vem inteiro para a tela.
-- Para só fora da tela, com a aba oculta, com a galeria (ou outro `<dialog>`) aberta, com o
-  foco do teclado no carrossel e com "reduzir movimento" ligado (fica parado; setas e
-  arraste continuam funcionando). Sem botão de pausa, essas duas últimas são o que atende
-  quem precisa de conteúdo parado (WCAG 2.2.2).
-- Filtros: Todas, Perfil preto, Perfil branco e Em L e de canto. Filtro sem obra não aparece.
-  Quando os cartões do filtro cabem na tela, ficam parados e centralizados, sem setas.
-- Sem JavaScript: rolagem nativa, sem setas nem degradê.
+- Faixa de fotos girando em curva, na largura total, com degradê nas pontas.
+- Uma seta em cada ponta, as mesmas do carrossel da home: cada clique desliza uma foto, para
+  frente ou para trás, e cliques seguidos se somam. A faixa continua girando depois.
+- Passar o mouse mostra a foto maior; clicar (ou Enter no teclado) abre a foto inteira, com
+  o título, o texto da obra e o botão "Quero uma assim" (conversão `sacadas-obra`).
+- Para fora da tela, com a aba oculta, com o mouse sobre a faixa, com a foto aberta, com o
+  foco do teclado na faixa e com "reduzir movimento" ligado.
+- Sem JavaScript: grade simples com as fotos.
+- Não tem filtros (Perfil preto / Perfil branco / Em L saíram em 04/12/2026, com a troca do
+  carrossel pela galeria curva).
 
 O topo ainda usa imagens geradas. Com as fotos reais, vale trocá-lo por uma obra mobiliada
 e com boa luz quando houver uma à altura.
@@ -199,6 +192,9 @@ Safari só decodifica quadros depois de um `play()`.
   sem rolagem lateral da página de 320 a 1440 px.
 - `scripts/verify-seo.mjs` falha por um motivo anterior a esta página: o H1 da home mudou
   quando o carrossel foi reordenado. Ver [ANALISE-UX.md](ANALISE-UX.md).
+
+- 04/12/2026: o carrossel de Obras entregues virou a galeria curva do Box (itens acima sobre
+  carrossel e galeria ampliada antiga valem só para a home).
 
 ## Antes de subir a campanha
 

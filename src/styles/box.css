@@ -1,0 +1,74 @@
+/* A página compartilha cores, fontes e componentes com a home da Tecnoglass. */
+.box-page { --box-ink:var(--color-primary-900,#0a3560); --box-blue:var(--color-primary-600,#004a8f); --box-muted:var(--color-secondary-600,#475569); --box-line:var(--color-secondary-200,#e2e8f0); --box-soft:var(--color-secondary-50,#f8fafc); --box-sky:var(--color-primary-100,#e0effe); color:var(--box-ink); background:white; }
+.box-wrap { width:min(1320px,calc(100% - 96px)); margin-inline:auto; }
+.box-page section[id] { scroll-margin-top:110px; }
+.box-kicker { font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; margin-bottom:22px; color:var(--box-blue); }
+.box-page h1,.box-page h2 { font-family:var(--font-serif); font-weight:400; line-height:1.1; letter-spacing:-.025em; }
+.box-page h2 { font-size:clamp(32px,3.5vw,50px); }
+.box-page h2 em { color:var(--color-secondary-500,#64748b); }
+.box-hero { position:relative; min-height:max(680px,56.25vw); background:var(--box-ink); color:white; overflow:hidden; }
+.box-hero .hero-image { object-position:center; }
+.box-hero .hero-shade { background:linear-gradient(90deg,rgb(2 16 27 / .85),rgb(2 16 27 / .55) 48%,rgb(2 16 27 / .08)),linear-gradient(0deg,rgb(0 0 0 / .45),transparent 60%); }
+.box-hero-content { position:relative; min-height:inherit; display:flex; flex-direction:column; justify-content:center; padding-top:140px; padding-bottom:100px; }
+.box-hero-copy { max-width:710px; }
+.box-hero h1 { font-size:clamp(44px,5vw,72px); }
+.box-hero h1 em { font-weight:400; }
+.box-lead { font-size:18px; line-height:1.75; font-weight:300; max-width:500px; color:var(--color-secondary-100,#f1f5f9); margin:28px 0 32px; }
+.box-actions { display:flex; flex-wrap:wrap; align-items:center; gap:28px; }
+.box-button { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:54px; padding:16px 28px; background:var(--box-ink); color:white; border:1px solid transparent; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; transition:background .2s; }
+.box-button:hover { background:var(--box-blue); }
+.box-button svg { flex-shrink:0; }
+.box-button > span:last-child { margin-left:4px; }
+.box-button-light { background:white; color:var(--box-ink); }
+.box-button-light:hover { background:var(--box-sky); }
+.box-gallery { padding:96px 0; background:var(--box-soft); }
+.box-reel-heading { text-align:center; margin-bottom:8px; }
+.box-small { font-size:11px; line-height:1.8; color:var(--color-secondary-500,#64748b); margin-top:18px; max-width:380px; }
+.box-project { display:grid; grid-template-columns:1fr 1fr; gap:8%; padding-block:112px; align-items:center; }
+.box-project-intro > p:not(.box-kicker) { font-size:16px; line-height:1.8; color:var(--box-muted); max-width:430px; margin-top:28px; }
+.box-project-note { border-left:2px solid var(--color-primary-300,#7cc4fa); padding-left:20px; }
+.box-project-form { background:var(--box-soft); border:1px solid var(--box-line); border-radius:28px; padding:36px; }
+.box-project-form legend,.box-field > label { display:block; font-size:14px; font-weight:600; margin-bottom:16px; }
+.box-project-form legend span,.box-field > label span { color:var(--box-blue); font-size:11px; margin-right:10px; }
+.box-radio-row { display:flex; gap:10px; }
+.box-radio-row label { flex:1; position:relative; }
+.box-radio-row input { position:absolute; left:14px; top:18px; accent-color:var(--box-ink); }
+.box-radio-row label > span { display:block; min-height:52px; border:1px solid var(--box-line); border-radius:14px; background:white; padding:15px 12px 15px 36px; font-size:12px; }
+.box-radio-row label:has(input:checked) > span { border-color:var(--box-blue); background:var(--color-primary-50,#f0f7ff); }
+.box-field { margin-top:26px; }
+.box-field input,.box-field select { background:white; width:100%; min-height:52px; padding:12px 14px; border:1px solid var(--color-secondary-300,#cbd5e1); border-radius:14px; font-size:16px; color:var(--box-ink); }
+.box-field small { display:block; font-size:11px; line-height:1.7; margin-top:9px; color:var(--box-muted); }
+.box-project-form > .box-button { width:100%; margin-top:28px; letter-spacing:.04em; }
+
+
+
+
+
+
+.box-faq { display:grid; grid-template-columns:.9fr 1.1fr; gap:8%; padding-block:104px; }
+.box-faq details { border-bottom:1px solid var(--box-line); }
+.box-faq summary { display:flex; justify-content:space-between; align-items:center; gap:20px; cursor:pointer; padding:23px 0; font-size:15px; font-weight:500; list-style:none; }
+.box-faq summary::-webkit-details-marker { display:none; }
+.box-faq summary span { font-size:24px; font-weight:300; }
+.box-faq details[open] summary span { transform:rotate(45deg); }
+.box-faq details p { padding:0 24px 24px 0; font-size:14px; line-height:1.85; color:var(--box-muted); }
+.box-final { text-align:center; background:var(--box-ink); color:white; padding:96px 0; }
+.box-final .box-kicker,.box-final h2 em { color:var(--color-primary-200,#bae3ff); }
+.box-final .box-button { margin-top:36px; }
+.box-other { display:block; width:fit-content; margin:32px auto 0; font-size:12px; color:var(--box-sky); }
+@media(max-width:1050px) { .box-project { gap:5%; } .box-project-form { padding:26px; }   }
+@media(max-width:899px) {
+ .box-wrap { width:calc(100% - 48px); } .box-project,.box-faq { grid-template-columns:1fr; gap:40px; padding-block:64px; }
+  .box-gallery { padding:64px 0; }   
+ .box-project-intro > p:not(.box-kicker) { max-width:560px; }  .box-final { padding-block:64px; }
+}
+@media(max-width:767px) {
+ .box-hero { min-height:max(780px,100svh); } .box-hero-content { padding-top:145px; padding-bottom:100px; }
+ .box-hero h1 { font-size:clamp(36px,9.7vw,54px); }
+ .box-hero .hero-image { object-position:64% center; } .box-hero .hero-shade { background:linear-gradient(180deg,rgb(2 16 27 / .65),rgb(2 16 27 / .65) 65%,rgb(2 16 27 / .45)); }
+ .box-lead { font-size:16px; line-height:1.7; margin-top:24px; } .box-actions { align-items:flex-start; flex-direction:column; gap:24px; }
+  .box-page h2 { font-size:34px; } 
+ .box-project-form { padding:24px 18px; } .box-radio-row { flex-direction:column; } .box-project-form > .box-button { gap:8px; padding-inline:16px; font-size:10px; }
+ .box-final .box-button { gap:10px; padding-inline:18px; font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) { .box-button { transition:none; } }

@@ -11,7 +11,6 @@ import { heroSlides, heroWhatsappMessage } from '../data/content';
       <div class="hero-shade absolute inset-0"></div>
       <div class="hero-content relative z-20 container mx-auto px-6 lg:px-12 h-full flex items-center">
         <div class="hero-copy max-w-3xl">
-          <div class="flex items-center gap-4 mb-6"><span class="h-px w-12 bg-primary-300"></span><p class="text-primary-100 font-bold tracking-[0.2em] text-xs uppercase">{slide.eyebrow}</p></div>
           {index === 0 ? <h1 class="hero-heading font-serif text-white">{slide.title}</h1> : <h2 class="hero-heading font-serif text-white">{slide.title}</h2>}
           <p class="hero-description text-lg text-stone-100 max-w-lg font-light leading-relaxed mt-6 mb-9">{slide.description}</p>
           <div class="flex flex-wrap items-center gap-6 sm:gap-8">

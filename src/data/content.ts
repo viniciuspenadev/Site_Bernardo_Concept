@@ -4,17 +4,17 @@ import { sacadasPath } from './sacadas';
 // Ordem do carrossel definida pelo cliente: fachada, portões e pele de vidro.
 export const heroSlides = [
   {
-    ...media.facade, eyebrow: 'Vidros & esquadrias', title: 'Portas e janelas que conectam espaços.',
+    ...media.facade, title: 'Portas e janelas que conectam espaços.',
     description: 'Janelas, portas, guarda-corpos e soluções em vidro que conectam os espaços e valorizam a arquitetura.',
     cta: 'Conheça nossas soluções', href: '#servicos',
   },
   {
-    ...media.gate, eyebrow: 'Portões & fachadas', title: 'Portões de alumínio, ACM e aço galvanizado.',
+    ...media.gate, title: 'Portões de alumínio, ACM e aço galvanizado.',
     description: 'Portões de alumínio, ACM e aço galvanizado. Diferentes soluções para compor a entrada do seu imóvel.',
     cta: 'Conheça os portões', href: '#servicos',
   },
   {
-    ...media.glassBuilding, eyebrow: 'Bernardo Tecnoglass · Pele de vidro', title: 'Vidros e esquadrias na Grande São Paulo.',
+    ...media.glassBuilding, title: 'Vidros e esquadrias na Grande São Paulo.',
     description: 'Pele de vidro, portas e janelas, portões, box para banheiro e envidraçamento de sacadas com a Bernardo Tecnoglass.',
     cta: 'Explore nossas soluções', href: '#servicos',
   },
