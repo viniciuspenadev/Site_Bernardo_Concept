@@ -23,7 +23,7 @@ import { sacadasStructuredData } from '../data/seo';
 
 // Mesma base visual da página de box; as fotos e os conteúdos são de sacadas.
 const obras = sacadasObras.map(obra => ({
-  image: obra.src, title: obra.titulo, alt: obra.alt,
+  image: obra.src, title: obra.titulo, alt: obra.alt, text: obra.texto,
   slug: obra.slug, position: obra.posicao, contact: whatsappLink(mensagemObra(obra.titulo)),
 }));
 ---
@@ -35,8 +35,8 @@ const obras = sacadasObras.map(obra => ({
       <div class="hero-shade absolute inset-0" aria-hidden="true"></div>
       <div class="box-hero-content sacadas-hero-grid container mx-auto px-6 lg:px-12">
         <div class="box-hero-copy">
-          <h1 id="sacadas-hero-title">Envidraçamento<br />de sacadas.<br /><em>Mais espaço para viver.</em></h1>
-          <p class="box-lead">Proteção contra chuva, vento e poeira, com a vista fazendo parte do ambiente. Envidraçamento de sacadas na Grande São Paulo, pensado para o seu espaço.</p>
+          <h1 id="sacadas-hero-title">Envidraçamento de sacadas <span class="sacadas-hero-place">na Grande São Paulo.</span> <em>Mais espaço para viver.</em></h1>
+          <p class="box-lead">Proteção contra chuva, vento e poeira, com a vista fazendo parte do ambiente, num projeto pensado para o seu espaço.</p>
           <div class="box-actions"><WhatsAppCta servico="sacadas-topo" message={sacadasMensagens.geral} label="Pedir orçamento" variant="light" /></div>
         </div>
         <KoraForm />
@@ -44,7 +44,7 @@ const obras = sacadasObras.map(obra => ({
     </section>
     <section id="obras" class="box-gallery" aria-labelledby="sacadas-gallery-title">
       <div class="box-wrap box-reel-heading"><h2 id="sacadas-gallery-title">Veja sacadas que<br /><em>já envidraçamos.</em></h2></div>
-      <CurvedProjectGallery projects={obras} shape="story" servico="sacadas-obra" label="Galeria interativa de obras entregues" ctaLabel="Quero uma assim" openEvent="obra_sacada_abrir" />
+      <CurvedProjectGallery projects={obras} shape="story" detail="photo" servico="sacadas-obra" label="Galeria interativa de obras entregues" ctaLabel="Quero uma assim" openEvent="obra_sacada_abrir" />
       <div class="box-wrap sacadas-gallery-contact"><p>Imagine essa transformação no seu espaço.</p><WhatsAppCta servico="sacadas-obras" message={sacadasMensagens.obras} label="Conversar sobre minha sacada" /></div>
     </section>
     <section id="orcamento" class="box-project box-wrap" aria-labelledby="sacadas-project-title">

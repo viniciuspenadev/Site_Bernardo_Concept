@@ -32,6 +32,11 @@ interface Props {
    * 'photo': foto inteira, no formato original, com o texto embaixo (fotos deitadas de obra).
    */
   shape?: 'story' | 'photo';
+  /**
+   * Formato da foto ampliada, quando deve ser outro que o da faixa. Sacadas: faixa 9:16 (story),
+   * mas a foto abre inteira, com o texto embaixo (photo), porque há fotos deitadas (10/12/2026).
+   */
+  detail?: 'story' | 'photo';
   label?: string;
   kicker?: string;
   ctaLabel?: string;
@@ -39,7 +44,7 @@ interface Props {
   openEvent?: string;
 }
 const {
-  projects, servico, shape = 'story', label = 'Galeria interativa de ambientes',
+  projects, servico, shape = 'story', detail = shape, label = 'Galeria interativa de ambientes',
   kicker = 'Bernardo Tecnoglass', ctaLabel = 'Gostei desta inspiração', openEvent,
 } = Astro.props;
 const photos = await Promise.all(projects.map(async project => {
@@ -68,7 +73,7 @@ const reelProjects = photos.map(project => ({
   <button type="button" class="carrossel-seta carrossel-seta-proxima project-reel-arrow" data-reel-next aria-label="Avançar a galeria" hidden><Icon name="right" class="w-6 h-6" /></button>
   <script is:inline type="application/json" data-reel-projects set:html={JSON.stringify(reelProjects).replace(/</g, '\\u003c')} />
   <noscript><div class="project-reel-fallback">{photos.map(project => <a href={project.detail.src}><img src={project.band.src} alt={project.alt} width={project.band.attributes.width} height={project.band.attributes.height} style={project.position ? `object-position:${project.position}` : undefined} loading="lazy" /></a>)}</div></noscript>
-  <dialog class="project-reel-dialog" data-reel-dialog data-shape={shape} aria-labelledby="reel-dialog-title">
+  <dialog class="project-reel-dialog" data-reel-dialog data-shape={detail} aria-labelledby="reel-dialog-title">
     <button class="project-reel-close" type="button" data-reel-close aria-label="Fechar foto">×</button>
     <img data-reel-detail-image alt="" />
     <div class="project-reel-detail">

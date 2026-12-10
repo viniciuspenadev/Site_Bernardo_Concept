@@ -25,6 +25,11 @@ e tela alta o bastante para a seção caber abaixo do cabeçalho) a seção fica
 a leitura, sem parar a página. Em tela baixa, a linha corre enquanto a seção passa. Com
 "reduzir movimento", tudo aparece concluído; sem JavaScript, só a linha cinza e os números.
 
+O H1 é "Envidraçamento de sacadas na Grande São Paulo. Mais espaço para viver.": serviço e
+região no título principal, como prometem o anúncio e a busca (10/12/2026). Na galeria de obras
+a faixa usa fotos 9:16 (`shape="story"`), mas a foto abre inteira, no formato original e com o
+texto da obra embaixo (`detail="photo"`), porque há fotos deitadas.
+
 As seções de demonstração e empresa e os subtítulos superiores foram removidos.
 O cabeçalho e os botões seguem a página de box, sem a antiga barra fixa mobile.
 Os componentes `Sacadas*` anteriores e `sacadas.css` não são mais importados por
