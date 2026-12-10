@@ -137,14 +137,20 @@ clicar, ela abre inteira, no formato original.
 A mesma da página de Box para banheiro (`CurvedProjectGallery`), com `shape="photo"`:
 
 - Faixa de fotos girando em curva, na largura total, com degradê nas pontas.
-- Uma seta em cada ponta, as mesmas do carrossel da home: cada clique desliza uma foto, para
-  frente ou para trás, e cliques seguidos se somam. A faixa continua girando depois.
+- No computador (mouse e tela a partir de 768 px): uma seta em cada ponta, as mesmas do
+  carrossel da home. Cada clique desliza uma foto, para frente ou para trás, e cliques
+  seguidos se somam. A faixa continua girando depois.
 - Cada foto traz o título por cima, num degradê escuro no pé da foto.
 - Só o clique (ou Enter no teclado) abre a foto inteira, com o título, o texto da obra e o
   botão "Quero uma assim" (conversão `sacadas-obra`). A prévia ao passar o mouse saiu em
   07/12/2026: abria sem querer.
-- No celular (tela com menos de 640 px), a curva é mais suave e as fotos menores: aparecem
-  2 fotos inteiras e mais 2 nas pontas.
+- Em celular e tablet (toque) ou tela com menos de 768 px: em vez da faixa 3D, uma faixa que
+  se arrasta com o dedo, sem setas. Encaixa em cada foto, dá a volta infinita (as fotos se
+  repetem nas duas pontas) e tem uma leve curva nas laterais. Sozinha, anda uma foto a cada
+  4 s, parada enquanto a pessoa mexe e por 6 s depois. Um toque abre a foto. Mudou em
+  10/12/2026: a faixa 3D não aparecia em alguns celulares.
+- Formato das fotos na faixa: 0,82 nas sacadas; 9:16 no Box (`shape="story"`), com a faixa
+  mais alta no computador (580 px).
 - Para fora da tela, com a aba oculta, com o mouse sobre a faixa, com a foto aberta, com o
   foco do teclado na faixa e com "reduzir movimento" ligado.
 - Sem JavaScript: grade simples com as fotos.

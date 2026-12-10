@@ -1,14 +1,23 @@
 // Cylindrical, sliced-image motion adapted from the user's TiltedGridHero reference.
 // A foto abre só no clique (a prévia ao passar o mouse saiu em 07/12/2026: abria sem querer).
+// Duas versões (10/12/2026):
+//  • Computador (mouse e tela larga): faixa 3D com fatias, girando sozinha, com setas.
+//  • Toque (celular, tablet) ou tela estreita: faixa que se arrasta com o dedo (rolagem nativa,
+//    com encaixe em cada foto e volta infinita) e leve curva nas laterais. A faixa 3D não
+//    aparecia no celular, e lá o pedido foi arrastar em vez de usar setas.
 document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
   const stage = root.querySelector<HTMLElement>('[data-reel-stage]')!;
   const band = root.querySelector<HTMLElement>('[data-reel-band]')!;
-  type ReelProject = { src:string; bandSrc:string; bandRatio:number; ratio:number; position?:string; title:string; alt:string; contact:string; text?:string; slug?:string };
+  const track = root.querySelector<HTMLElement>('[data-reel-track]')!;
+  type ReelProject = { src:string; bandSrc:string; cardSrc:string; bandRatio:number; ratio:number; position?:string; title:string; alt:string; contact:string; text?:string; slug?:string };
   const projects: ReelProject[] = JSON.parse(root.querySelector('[data-reel-projects]')!.textContent || '[]');
   if (!projects.length) return;
   const dialog = root.querySelector<HTMLDialogElement>('[data-reel-dialog]')!;
   const openEvent = root.dataset.reelEvent;
+  // Box (story): fotos 9:16 na faixa; sacadas (photo): 0,82.
+  const aspect = root.dataset.reelShape === 'story' ? 9 / 16 : .82;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarse = window.matchMedia('(pointer: coarse)');
   let inView = false;
   let hovering = false;
   let keyboardFocus = false;
@@ -43,7 +52,9 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
   stage.addEventListener('pointerleave', () => { hovering = false; syncPause(); });
   document.addEventListener('visibilitychange', syncPause);
   reduced.addEventListener('change', syncPause);
-  new IntersectionObserver(entries => { inView = entries[0].isIntersecting; syncPause(); }).observe(stage);
+  new IntersectionObserver(entries => { inView = entries[0].isIntersecting; syncPause(); }).observe(root);
+
+  // ---------------------------------------------------------------- Faixa 3D (computador)
   const keyframes = document.createElement('style');
   root.append(keyframes);
   let lastSize = '';
@@ -54,14 +65,11 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
     // Hiding the scrollbar for a modal must not rebuild the moving row or its focused photo.
     if (dialog.open || !width || !height || `${width}/${height}` === lastSize) return;
     lastSize = `${width}/${height}`;
-    const slices = 16, camera = 1.6, aspect = .82, speed = 5.5;
-    // Celular: curva mais suave e fotos menores, para aparecerem mais fotos de uma vez (pedido de 07/12/2026).
-    const mobile = width < 640;
-    const bendDeg = mobile ? 50 : 65;
+    const slices = 16, camera = 1.6, speed = 5.5;
+    const bendDeg = 65;
     const bend = bendDeg * Math.PI / 180;
     const radius = width * (camera - 1 + Math.cos(bend)) / (2 * camera * Math.sin(bend));
-    const share = mobile ? .3 : .55;
-    const tileHeight = Math.min(height * .75, width * share / aspect);
+    const tileHeight = Math.min(height * .75, width * .55 / aspect);
     const tileWidth = tileHeight * aspect;
     const unit = tileHeight / radius * 180 / Math.PI;
     const pitch = (aspect + .09) * unit;
@@ -174,14 +182,114 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
   const prevButton = root.querySelector<HTMLButtonElement>('[data-reel-prev]');
   const nextButton = root.querySelector<HTMLButtonElement>('[data-reel-next]');
   // A seta precisa controlar a animação pelo navegador (Web Animations); sem isso, ficam ocultas.
-  if (typeof Element.prototype.getAnimations === 'function') {
+  const arrowsWork = typeof Element.prototype.getAnimations === 'function';
+  if (arrowsWork) {
     prevButton?.addEventListener('click', () => step(-1));
     nextButton?.addEventListener('click', () => step(1));
-    if (prevButton) prevButton.hidden = false;
-    if (nextButton) nextButton.hidden = false;
   }
-  stage.hidden = false;
-  new ResizeObserver(entries => { const {width,height} = entries[0].contentRect; paint(width,height); }).observe(stage);
+
+  // ------------------------------------------------------- Faixa de arrastar (toque)
+  const COPIES = projects.length > 1 ? 3 : 1;
+  let cards: HTMLElement[] = [];
+  let ticking = false;
+  let touching = false;
+  let lastInteraction = 0;
+  let idleTimer = 0;
+  const cardStep = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+  // Rolagem que deixa o cartão `index` no meio da faixa.
+  const centerOf = (index: number) => cards[index].offsetLeft - (track.clientWidth - cards[index].offsetWidth) / 2;
+  // Leve curva: os cartões das laterais giram para o centro e crescem um pouco, como na faixa 3D.
+  const curve = () => {
+    ticking = false;
+    const half = track.clientWidth / 2;
+    if (!half) return;
+    const middle = track.scrollLeft + half;
+    for (const card of cards) {
+      const offset = Math.max(-1.6, Math.min(1.6, (card.offsetLeft + card.offsetWidth / 2 - middle) / half));
+      card.style.transform = `perspective(700px) rotateY(${(-offset * 24).toFixed(2)}deg) scale(${(1 + Math.min(Math.abs(offset), 1) * .07).toFixed(3)})`;
+    }
+  };
+  // Volta infinita: as fotos estão 3 vezes na faixa. Parada a rolagem fora da cópia do meio,
+  // a faixa pula uma cópia inteira (as fotos são as mesmas, então ninguém vê o pulo).
+  const loopBack = () => {
+    if (COPIES < 3 || touching || track.hidden || !cards.length) return;
+    const n = projects.length;
+    const copyWidth = cards[n].offsetLeft - cards[0].offsetLeft;
+    const base = centerOf(n);
+    const half = cardStep() / 2;
+    const x = track.scrollLeft;
+    if (x < base - half) track.scrollLeft = x + copyWidth;
+    else if (x > base + copyWidth - half) track.scrollLeft = x - copyWidth;
+  };
+  const buildTrack = () => {
+    const fragment = document.createDocumentFragment();
+    for (let copy = 0; copy < COPIES; copy++) {
+      projects.forEach((project, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'reel-card';
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.setAttribute('aria-label', `Ampliar foto: ${project.title}`);
+        // Só a cópia do meio é lida pelo leitor de tela e recebe o Tab.
+        if (COPIES === 3 && copy !== 1) { card.setAttribute('aria-hidden', 'true'); card.tabIndex = -1; }
+        const image = document.createElement('img');
+        image.src = project.cardSrc;
+        image.alt = '';
+        image.loading = copy === 1 ? 'eager' : 'lazy';
+        image.decoding = 'async';
+        image.draggable = false;
+        if (project.position) image.style.objectPosition = project.position;
+        const caption = document.createElement('span');
+        caption.className = 'reel-card-caption';
+        caption.setAttribute('aria-hidden', 'true');
+        caption.textContent = project.title;
+        card.append(image, caption);
+        card.addEventListener('click', () => openPhoto(index, card));
+        fragment.append(card);
+      });
+    }
+    track.replaceChildren(fragment);
+    cards = Array.from(track.children) as HTMLElement[];
+    track.scrollLeft = centerOf(COPIES === 3 ? projects.length : 0);
+    curve();
+  };
+  track.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(curve); }
+    window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(loopBack, 160);
+  }, { passive: true });
+  track.addEventListener('touchstart', () => { touching = true; lastInteraction = performance.now(); }, { passive: true });
+  const release = () => { touching = false; lastInteraction = performance.now(); window.clearTimeout(idleTimer); idleTimer = window.setTimeout(loopBack, 160); };
+  track.addEventListener('touchend', release, { passive: true });
+  track.addEventListener('touchcancel', release, { passive: true });
+  track.addEventListener('pointerdown', () => { lastInteraction = performance.now(); });
+  // Anda uma foto sozinha de tempos em tempos, parada enquanto a pessoa mexe e logo depois.
+  window.setInterval(() => {
+    if (track.hidden || touching || dialog.open || !inView || document.hidden || reduced.matches || cards.length < 2) return;
+    if (performance.now() - lastInteraction < 6000) return;
+    track.scrollBy({ left: cardStep(), behavior: 'smooth' });
+  }, 4000);
+
+  // ------------------------------------------------------------- Escolha da versão
+  let mode: 'band' | 'track' | '' = '';
+  const layout = () => {
+    const next = coarse.matches || root.clientWidth < 768 ? 'track' : 'band';
+    if (next !== mode) {
+      mode = next;
+      stage.hidden = mode === 'track';
+      track.hidden = mode === 'band';
+      if (prevButton) prevButton.hidden = mode === 'track' || !arrowsWork;
+      if (nextButton) nextButton.hidden = mode === 'track' || !arrowsWork;
+      if (mode === 'track' && !cards.length) buildTrack();
+      if (mode === 'track') band.replaceChildren();
+      lastSize = '';
+    }
+    if (mode === 'band') paint(stage.clientWidth, stage.clientHeight);
+    else curve();
+  };
+  new ResizeObserver(layout).observe(root);
+  coarse.addEventListener('change', layout);
+  layout();
   syncPause();
   dialog.querySelector('[data-reel-close]')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if(event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close(); } });

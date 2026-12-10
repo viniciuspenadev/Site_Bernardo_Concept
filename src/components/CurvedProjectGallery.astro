@@ -5,8 +5,11 @@ import Icon from './Icon.astro';
 
 // Galeria curva em 3D (faixa de fotos girando). Usada no Box para banheiro e nas obras de
 // sacadas. Cada foto traz o título por cima; só o clique abre a foto ampliada com o botão
-// do WhatsApp (sem prévia ao passar o mouse). Cada página monta o link de contato de cada foto. As setas são as
-// mesmas do carrossel da home (.carrossel-seta em global.css): cada clique desliza uma foto.
+// do WhatsApp (sem prévia ao passar o mouse). Cada página monta o link de contato de cada foto.
+// Computador (mouse): faixa 3D girando, com as setas do carrossel da home (.carrossel-seta).
+// Celular e tablet (toque) ou tela estreita: faixa que se arrasta com o dedo, com volta infinita
+// e leve curva nas laterais, sem setas (10/12/2026: a faixa 3D não aparecia em celular).
+// Formato "story" (Box): fotos 9:16 na faixa; "photo" (sacadas): 0,82.
 interface Project {
   image: ImageMetadata;
   title: string;
@@ -47,17 +50,20 @@ const photos = await Promise.all(projects.map(async project => {
   return {
     ...project,
     band: await getImage({ src: project.image, width: bandWidth, height: bandHeight, format: 'webp', quality: 85 }),
+    // Cartões do celular: até 720 px de altura bastam para um cartão de ~240 px em tela 3x.
+    card: await getImage({ src: project.image, width: Math.round(Math.min(height, 720) * width / height), height: Math.min(height, 720), format: 'webp', quality: 80 }),
     detail: await getImage({ src: project.image, width: Math.min(width, 1080), format: 'webp', quality: 90 }),
   };
 }));
 const reelProjects = photos.map(project => ({
-  src: project.detail.src, bandSrc: project.band.src, bandRatio: project.image.width / project.image.height,
+  src: project.detail.src, bandSrc: project.band.src, cardSrc: project.card.src, bandRatio: project.image.width / project.image.height,
   ratio: project.image.width / project.image.height, position: project.position, title: project.title,
   alt: project.alt, contact: project.contact, text: project.text, slug: project.slug,
 }));
 ---
-<div class="project-reel" data-project-reel data-reel-event={openEvent}>
+<div class="project-reel" data-project-reel data-reel-event={openEvent} data-reel-shape={shape}>
   <div class="project-reel-stage" data-reel-stage hidden role="group" aria-label={label}><div class="project-reel-band" data-reel-band></div></div>
+  <div class="project-reel-track" data-reel-track hidden role="group" aria-label={label}></div>
   <button type="button" class="carrossel-seta carrossel-seta-anterior project-reel-arrow" data-reel-prev aria-label="Voltar a galeria" hidden><Icon name="left" class="w-6 h-6" /></button>
   <button type="button" class="carrossel-seta carrossel-seta-proxima project-reel-arrow" data-reel-next aria-label="Avançar a galeria" hidden><Icon name="right" class="w-6 h-6" /></button>
   <script is:inline type="application/json" data-reel-projects set:html={JSON.stringify(reelProjects).replace(/</g, '\\u003c')} />
@@ -83,7 +89,18 @@ const reelProjects = photos.map(project => ({
  .project-reel-fallback { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:1200px; margin-inline:auto; padding-inline:24px; }
  .project-reel-fallback img { width:100%; height:auto; aspect-ratio:.82; object-fit:cover; border-radius:18px; }
  .project-reel-stage { height:480px; position:relative; container-type:size; }
- .project-reel-band { position:absolute; inset:0; perspective:var(--reel-perspective); perspective-origin:50% 50%; mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
+ /* Box (story): fotos 9:16, mais altas. */
+ .project-reel[data-reel-shape='story'] .project-reel-stage { height:580px; }
+ /* Faixa de arrastar (toque ou tela estreita). O script aplica a leve curva em cada cartão. */
+ .project-reel-track { --card-width:clamp(118px,34vw,230px); --card-ratio:.82; position:relative; display:flex; gap:12px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding:26px calc(50% - var(--card-width) / 2); -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+ .project-reel[data-reel-shape='story'] .project-reel-track { --card-ratio:9/16; }
+ .project-reel-track::-webkit-scrollbar { display:none; }
+ .project-reel-track[hidden] { display:none; }
+ .project-reel-track :global(.reel-card) { position:relative; flex:0 0 var(--card-width); aspect-ratio:var(--card-ratio); scroll-snap-align:center; padding:0; border:0; border-radius:18px; background:var(--reel-ink); cursor:zoom-in; -webkit-tap-highlight-color:transparent; }
+ .project-reel-track :global(.reel-card img) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit; pointer-events:none; -webkit-user-drag:none; user-select:none; }
+ .project-reel-track :global(.reel-card)::after { content:''; position:absolute; inset:48% 0 0; border-radius:0 0 18px 18px; background:linear-gradient(transparent,rgb(2 16 27 / .8)); pointer-events:none; }
+ .project-reel-track :global(.reel-card-caption) { position:absolute; left:9%; right:9%; bottom:7%; z-index:1; color:white; font-family:var(--font-serif); font-size:15px; line-height:1.2; text-align:center; text-wrap:balance; text-shadow:0 1px 12px rgb(2 16 27 / .5); pointer-events:none; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+ .project-reel-band { position:absolute; inset:0; perspective:var(--reel-perspective); perspective-origin:50% 50%; -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
  .project-reel-band :global(.reel-tile) { position:absolute; left:calc(50% - var(--tile-width) / 2); top:calc(50% - var(--tile-height) / 2); width:var(--tile-width); height:var(--tile-height); transform-style:preserve-3d; animation:reel-orbit var(--duration) linear var(--delay) infinite; padding:0; border:0; background:none; cursor:zoom-in; }
  .project-reel-band :global(.reel-strip) { position:absolute; top:0; height:var(--tile-height); background-repeat:no-repeat; backface-visibility:hidden; }
  /* Título de cada foto, por cima do degradê escuro que o script pinta no pé da foto. */
