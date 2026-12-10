@@ -1,4 +1,5 @@
 // Cylindrical, sliced-image motion adapted from the user's TiltedGridHero reference.
+// A foto abre só no clique (a prévia ao passar o mouse saiu em 07/12/2026: abria sem querer).
 document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
   const stage = root.querySelector<HTMLElement>('[data-reel-stage]')!;
   const band = root.querySelector<HTMLElement>('[data-reel-band]')!;
@@ -6,65 +7,16 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
   const projects: ReelProject[] = JSON.parse(root.querySelector('[data-reel-projects]')!.textContent || '[]');
   if (!projects.length) return;
   const dialog = root.querySelector<HTMLDialogElement>('[data-reel-dialog]')!;
-  // 'photo': a foto ampliada segue o formato original (obras); 'story': vertical 9:16 (Box).
-  const photoShape = dialog.dataset.shape === 'photo';
   const openEvent = root.dataset.reelEvent;
-  const preview = root.querySelector<HTMLElement>('[data-reel-preview]')!;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let inView = false;
   let hovering = false;
   let keyboardFocus = false;
-  let previewIndex = 0;
-  let previewSource: HTMLElement | null = null;
-  let previewTimer = 0;
-  let dismissTimer = 0;
   let previousOverflow = '';
-  let hoverCooldownUntil = 0;
   const syncPause = () => {
-    root.dataset.paused = String(reduced.matches || !inView || document.hidden || hovering || keyboardFocus || !preview.hidden || dialog.open);
-  };
-  const hidePreview = () => {
-    window.clearTimeout(previewTimer);
-    window.clearTimeout(dismissTimer);
-    preview.hidden = true;
-    syncPause();
-  };
-  const scheduleDismiss = () => {
-    window.clearTimeout(previewTimer);
-    window.clearTimeout(dismissTimer);
-    // A short grace period lets the pointer move from the curved image to its preview.
-    dismissTimer = window.setTimeout(hidePreview, 130);
-  };
-  const showPreview = (index: number, source: HTMLElement) => {
-    if (!finePointer.matches || dialog.open || performance.now() < hoverCooldownUntil) return;
-    window.clearTimeout(previewTimer);
-    window.clearTimeout(dismissTimer);
-    previewTimer = window.setTimeout(() => {
-      if (dialog.open || performance.now() < hoverCooldownUntil) return;
-      const project = projects[index];
-      const bounds = source.getBoundingClientRect();
-      const ratio = photoShape ? project.ratio : 9 / 16;
-      const width = Math.min(Math.min(680, window.innerHeight * .78) * ratio, 720, window.innerWidth * .6);
-      const height = width / ratio;
-      const left = Math.max(16, Math.min(window.innerWidth - width - 16, bounds.left + bounds.width / 2 - width / 2));
-      const top = Math.max(16, Math.min(window.innerHeight - height - 16, bounds.top + bounds.height / 2 - height / 2));
-      previewIndex = index;
-      previewSource = source;
-      preview.style.width = `${width}px`;
-      preview.style.left = `${left}px`;
-      preview.style.top = `${top}px`;
-      preview.style.height = `${height}px`;
-      const previewImage = preview.querySelector<HTMLImageElement>('[data-reel-preview-image]')!;
-      previewImage.src = project.src;
-      previewImage.style.objectPosition = project.position ?? '';
-      preview.querySelector<HTMLElement>('[data-reel-preview-title]')!.textContent = project.title;
-      preview.hidden = false;
-      syncPause();
-    }, 120);
+    root.dataset.paused = String(reduced.matches || !inView || document.hidden || hovering || keyboardFocus || dialog.open);
   };
   const openPhoto = (index: number, source: HTMLElement) => {
-    hidePreview();
     if (dialog.open) return;
     const project = projects[index];
     const photo = dialog.querySelector<HTMLImageElement>('[data-reel-detail-image]')!;
@@ -85,14 +37,8 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
     dialog.showModal();
     syncPause();
   };
-  preview.addEventListener('pointerenter', () => window.clearTimeout(dismissTimer));
-  preview.addEventListener('pointerleave', scheduleDismiss);
-  preview.addEventListener('click', () => { if (previewSource) openPhoto(previewIndex, previewSource); });
   band.addEventListener('focusin', event => { keyboardFocus = (event.target as HTMLElement).matches(':focus-visible'); syncPause(); });
   band.addEventListener('focusout', event => { const next = event.relatedTarget as HTMLElement | null; keyboardFocus = !!next && band.contains(next) && next.matches(':focus-visible'); syncPause(); });
-  window.addEventListener('scroll', hidePreview, { passive: true });
-  window.addEventListener('resize', hidePreview, { passive: true });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') { hoverCooldownUntil = performance.now() + 400; hidePreview(); } });
   stage.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; syncPause(); } });
   stage.addEventListener('pointerleave', () => { hovering = false; syncPause(); });
   document.addEventListener('visibilitychange', syncPause);
@@ -109,13 +55,17 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
     if (dialog.open || !width || !height || `${width}/${height}` === lastSize) return;
     lastSize = `${width}/${height}`;
     const slices = 16, camera = 1.6, aspect = .82, speed = 5.5;
-    const bend = 65 * Math.PI / 180;
+    // Celular: curva mais suave e fotos menores, para aparecerem mais fotos de uma vez (pedido de 07/12/2026).
+    const mobile = width < 640;
+    const bendDeg = mobile ? 50 : 65;
+    const bend = bendDeg * Math.PI / 180;
     const radius = width * (camera - 1 + Math.cos(bend)) / (2 * camera * Math.sin(bend));
-    const tileHeight = Math.min(height * .75, width * .55 / aspect);
+    const share = mobile ? .3 : .55;
+    const tileHeight = Math.min(height * .75, width * share / aspect);
     const tileWidth = tileHeight * aspect;
     const unit = tileHeight / radius * 180 / Math.PI;
     const pitch = (aspect + .09) * unit;
-    const limit = 65 + aspect * unit / 2;
+    const limit = bendDeg + aspect * unit / 2;
     const columns = Math.min(60, Math.max(2, Math.ceil(2 * limit / pitch)));
     const sweep = columns * pitch / 2;
     const hide = (sweep - Math.min(sweep,limit)) / (2 * sweep) * 100;
@@ -144,32 +94,39 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
       tile.style.setProperty('--duration', `${columns * speed}s`);
       tile.style.setProperty('--delay', `${-t * speed}s`);
       const first = columns - 1 - t;
+      // Título sobre a foto. Fica um pouco à frente das fatias (translateZ no CSS), que se curvam
+      // em direção a quem olha; sem isso, as fatias das pontas o cobririam.
+      const caption = document.createElement('span');
+      caption.className = 'reel-caption';
+      caption.setAttribute('aria-hidden', 'true');
       const applyPhoto = (index:number) => {
         const projectIndex = ((index % projects.length) + projects.length) % projects.length;
         const project = projects[projectIndex];
         tile.dataset.project = String(projectIndex);
         tile.setAttribute('aria-label', `Ampliar foto: ${project.title}`);
+        caption.textContent = project.title;
         const fit = fits[projectIndex];
+        // Degradê escuro no pé de cada fatia, para o título ficar legível sobre qualquer foto.
         tile.querySelectorAll<HTMLElement>('.reel-strip').forEach((strip, k) => {
-          strip.style.backgroundImage = `url("${project.bandSrc}")`;
-          strip.style.backgroundSize = fit.size;
-          strip.style.backgroundPosition = `${-fit.x - k * tileWidth / slices}px ${-fit.y}px`;
+          strip.style.backgroundImage = `linear-gradient(180deg, transparent 52%, rgb(2 16 27 / .78)), url("${project.bandSrc}")`;
+          strip.style.backgroundSize = `100% 100%, ${fit.size}`;
+          strip.style.backgroundPosition = `0 0, ${1 - fit.x - k * tileWidth / slices}px ${-fit.y}px`;
         });
       };
       for (let k = 0; k < slices; k++) {
         const strip = document.createElement('div');
         strip.className = 'reel-strip';
         strip.setAttribute('aria-hidden', 'true');
-        strip.style.left = `${(tileWidth - tileWidth/slices)/2}px`;
-        strip.style.width = `${tileWidth/slices + (k === slices-1 ? 0 : 1)}px`;
+        // 1 px de sobra de cada lado cobre a emenda entre fatias, inclusive com zoom de tela.
+        strip.style.left = `${(tileWidth - tileWidth/slices)/2 - 1}px`;
+        strip.style.width = `${tileWidth/slices + 2}px`;
         strip.style.transform = turn((aspect/2 - (k+.5)*aspect/slices)*unit);
         if (k===0) strip.style.borderRadius = '18px 0 0 18px';
         if (k===slices-1) strip.style.borderRadius = '0 18px 18px 0';
         tile.append(strip);
       }
+      tile.append(caption);
       applyPhoto(first);
-      tile.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') showPreview(Number(tile.dataset.project),tile); });
-      tile.addEventListener('pointerleave', scheduleDismiss);
       tile.addEventListener('click', () => openPhoto(Number(tile.dataset.project),tile));
       // Cada volta completa troca a foto do cartão (a faixa mostra mais fotos do que cartões).
       // A volta é lida da própria animação, que também muda quando as setas a adiantam ou atrasam.
@@ -197,7 +154,6 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
   // Setas (as mesmas do carrossel da home): cada clique desliza uma foto, e cliques seguidos
   // se somam. A faixa continua girando depois.
   const step = (direction: 1 | -1) => {
-    hidePreview();
     const animations = Array.from(band.children).map(tile => tile.getAnimations?.()[0]).filter((animation): animation is Animation => !!animation);
     if (!animations.length || !stepMs) return;
     const distance = direction * stepMs;
@@ -229,5 +185,5 @@ document.querySelectorAll<HTMLElement>('[data-project-reel]').forEach(root => {
   syncPause();
   dialog.querySelector('[data-reel-close]')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if(event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close(); } });
-  dialog.addEventListener('close', () => { hoverCooldownUntil = performance.now() + 400; document.documentElement.style.overflow = previousOverflow; hidePreview(); syncPause(); });
+  dialog.addEventListener('close', () => { document.documentElement.style.overflow = previousOverflow; syncPause(); });
 });

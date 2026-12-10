@@ -12,7 +12,7 @@ ponto, mas nunca é obrigado a passar por todos.
 | --- | --- | --- |
 | Topo | — | H1 com serviço e região, igual à busca e ao anúncio. Três compromissos que o site já publica, WhatsApp e telefone. |
 | Orçamento guiado | `#orcamento-guiado` | Três perguntas, resumo e envio pelo WhatsApp com a mensagem pronta, ou formulário já preenchido. Fica ao lado do texto no desktop e logo abaixo no celular. |
-| Obras entregues | `#obras` | Galeria curva em 3D com fotos reais, a mesma da página de Box (`CurvedProjectGallery`): faixa girando na largura toda, com degradê nas pontas. Passar o mouse mostra a foto maior; o clique abre a foto inteira com o texto da obra e o botão "Quero uma assim", que cita a obra na mensagem do WhatsApp. |
+| Obras entregues | `#obras` | Galeria curva em 3D com fotos reais, a mesma da página de Box (`CurvedProjectGallery`): faixa girando na largura toda, com degradê nas pontas e o título em cada foto. Só o clique abre a foto inteira com o texto da obra e o botão "Quero uma assim", que cita a obra na mensagem do WhatsApp. |
 | Demonstração | `#demonstracao` | O vídeo da home, agora controlado pelo visitante: arrastar a cena, o controle ou o botão abre e fecha a sacada. Não prende a rolagem. |
 | Como funciona | `#como-funciona` | Quatro etapas e o aviso sobre o padrão do condomínio, a dúvida mais comum. |
 | Manutenção e acústica | `#manutencao` | Os outros dois serviços de sacada, cada um com a sua mensagem de WhatsApp. |
@@ -139,8 +139,12 @@ A mesma da página de Box para banheiro (`CurvedProjectGallery`), com `shape="ph
 - Faixa de fotos girando em curva, na largura total, com degradê nas pontas.
 - Uma seta em cada ponta, as mesmas do carrossel da home: cada clique desliza uma foto, para
   frente ou para trás, e cliques seguidos se somam. A faixa continua girando depois.
-- Passar o mouse mostra a foto maior; clicar (ou Enter no teclado) abre a foto inteira, com
-  o título, o texto da obra e o botão "Quero uma assim" (conversão `sacadas-obra`).
+- Cada foto traz o título por cima, num degradê escuro no pé da foto.
+- Só o clique (ou Enter no teclado) abre a foto inteira, com o título, o texto da obra e o
+  botão "Quero uma assim" (conversão `sacadas-obra`). A prévia ao passar o mouse saiu em
+  07/12/2026: abria sem querer.
+- No celular (tela com menos de 640 px), a curva é mais suave e as fotos menores: aparecem
+  2 fotos inteiras e mais 2 nas pontas.
 - Para fora da tela, com a aba oculta, com o mouse sobre a faixa, com a foto aberta, com o
   foco do teclado na faixa e com "reduzir movimento" ligado.
 - Sem JavaScript: grade simples com as fotos.

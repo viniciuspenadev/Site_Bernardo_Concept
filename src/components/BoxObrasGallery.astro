@@ -1,0 +1,213 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { boxObras } from '../data/box-obras';
+import { whatsappLink } from '../data/site';
+
+// Galeria de obras de box entregues (fotos e vídeos reais). Cada cartão é uma obra, com o
+// título por cima da capa. Os vídeos dos cartões tocam sem som enquanto aparecem na tela.
+// Só o clique abre a obra: foto ou vídeo grande, setas, miniaturas e o botão do WhatsApp.
+// A obra com destaque: true vem antes, grande (vídeo numa coluna, texto nas outras duas).
+// Para acrescentar obras, edite src/data/box-obras.ts (não precisa mexer aqui). Ver docs/BOX-OBRAS.md.
+interface Props {
+  /** Evento do GA4 disparado ao abrir uma obra, com { obra: slug }. */
+  openEvent?: string;
+}
+const { openEvent = 'obra_box_abrir' } = Astro.props;
+const label = (media: (typeof boxObras)[number]['media']) => {
+  const photos = media.filter(item => item.type === 'image').length;
+  const hasVideo = media.some(item => item.type === 'video');
+  const photoText = photos ? `${photos} ${photos === 1 ? 'foto' : 'fotos'}` : '';
+  if (hasVideo) return photoText ? `Vídeo + ${photoText}` : 'Vídeo';
+  return photos > 1 ? photoText : '';
+};
+const obras = await Promise.all(boxObras.map(async obra => {
+  const media = await Promise.all(obra.media.map(async item => {
+    const still = item.type === 'image' ? item.image : item.poster;
+    const full = await getImage({ src: still, width: Math.min(still.width, 1200), format: 'webp', quality: 85 });
+    const thumb = await getImage({ src: still, width: 144, height: 144, fit: 'cover', format: 'webp', quality: 70 });
+    return item.type === 'image'
+      ? { type: 'image' as const, src: full.src, width: full.attributes.width, height: full.attributes.height, alt: item.alt, thumb: thumb.src }
+      : { type: 'video' as const, src: item.src, poster: full.src, width: full.attributes.width, height: full.attributes.height, alt: item.alt, thumb: thumb.src, start: item.start ?? 0 };
+  }));
+  const coverStill = obra.media[0].type === 'image' ? obra.media[0].image : obra.media[0].poster;
+  const cover = await getImage({ src: coverStill, widths: [420, 760], sizes: '(max-width: 767px) 78vw, (max-width: 1049px) 46vw, 420px', format: 'webp', quality: 82 });
+  return {
+    ...obra,
+    label: label(obra.media),
+    contact: whatsappLink(`Olá! Vi a obra “${obra.title}” na página de box e quero um box assim para o meu banheiro.`),
+    cover,
+    media,
+  };
+}));
+const featuredIndex = obras.findIndex(obra => obra.destaque);
+const featured = obras[featuredIndex];
+const featuredFirst = featured?.media[0];
+const viewerData = obras.map(({ slug, title, text, contact, media }) => ({ slug, title, text, contact, media }));
+---
+<div class="box-obras-gallery" data-box-obras data-obras-event={openEvent}>
+  {featured && featuredFirst && (
+    <a class="box-obra-feature" href={featuredFirst.src} data-obra-open={featuredIndex} aria-label={`Ver obra: ${featured.title}${featured.label ? ` (${featured.label.toLowerCase()})` : ''}`}>
+      <span class="box-obra-card box-obra-feature-media">
+        {featuredFirst.type === 'video'
+          ? <video class="box-obra-cover" src={featuredFirst.src} poster={featured.cover.src} data-start={featuredFirst.start || undefined} muted playsinline preload="none" disablepictureinpicture aria-hidden="true" />
+          : <img class="box-obra-cover" src={featured.cover.src} srcset={featured.cover.srcSet.attribute} sizes={featured.cover.attributes.sizes} alt="" width={featured.cover.attributes.width} height={featured.cover.attributes.height} loading="lazy" decoding="async" />}
+        {featured.label && <span class="box-obra-badge">{featuredFirst.type === 'video' && <Icon name="play" class="w-3.5 h-3.5" />}{featured.label}</span>}
+        <span class="box-obra-caption box-obra-feature-caption">
+          <span class="box-obra-title">{featured.title}</span>
+          <span class="box-obra-more">Ver de perto <Icon name="arrow" class="w-4 h-4" /></span>
+        </span>
+      </span>
+      <span class="box-obra-feature-text">
+        <span class="box-obra-feature-kicker">Obra em destaque</span>
+        <span class="box-obra-feature-title">{featured.title}</span>
+        <span class="box-obra-feature-desc">{featured.text}</span>
+        <span class="box-obra-more">Ver de perto <Icon name="arrow" class="w-4 h-4" /></span>
+      </span>
+    </a>
+  )}
+  <ul class="box-obras-grid" role="list">
+    {obras.map((obra, index) => {
+      if (obra.destaque) return null;
+      const first = obra.media[0];
+      return (
+        <li>
+          <a class="box-obra-card" href={first.src} data-obra-open={index} aria-label={`Ver obra: ${obra.title}${obra.label ? ` (${obra.label.toLowerCase()})` : ''}`}>
+            {first.type === 'video'
+              ? <video class="box-obra-cover" src={first.src} poster={obra.cover.src} data-start={first.start || undefined} muted playsinline preload="none" disablepictureinpicture aria-hidden="true" />
+              : <img class="box-obra-cover" src={obra.cover.src} srcset={obra.cover.srcSet.attribute} sizes={obra.cover.attributes.sizes} alt="" width={obra.cover.attributes.width} height={obra.cover.attributes.height} loading="lazy" decoding="async" />}
+            {obra.label && <span class="box-obra-badge">{first.type === 'video' && <Icon name="play" class="w-3.5 h-3.5" />}{obra.label}</span>}
+            <span class="box-obra-caption">
+              <span class="box-obra-title">{obra.title}</span>
+              <span class="box-obra-more">Ver de perto <Icon name="arrow" class="w-4 h-4" /></span>
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <script is:inline type="application/json" data-obras-data set:html={JSON.stringify(viewerData).replace(/</g, '\\u003c')} />
+  <dialog class="box-obras-dialog" data-obras-dialog aria-labelledby="box-obras-title">
+    <div class="box-obras-viewer">
+      <div class="box-obras-stage" data-obras-stage>
+        <img data-obras-image alt="" hidden />
+        <video data-obras-video muted playsinline disablepictureinpicture hidden></video>
+        <button type="button" class="box-obras-play" data-obras-play aria-label="Pausar o vídeo" hidden><span data-obras-play-icon="pause"><Icon name="pause" class="w-5 h-5" /></span><span data-obras-play-icon="play" hidden><Icon name="play" class="w-5 h-5" /></span></button>
+      </div>
+      <button type="button" class="carrossel-seta carrossel-seta-anterior box-obras-arrow" data-obras-prev aria-label="Voltar"><Icon name="left" class="w-6 h-6" /></button>
+      <button type="button" class="carrossel-seta carrossel-seta-proxima box-obras-arrow" data-obras-next aria-label="Avançar"><Icon name="right" class="w-6 h-6" /></button>
+    </div>
+    <div class="box-obras-info">
+      <p class="box-obras-kicker" data-obras-kicker>Obra entregue</p>
+      <h3 id="box-obras-title" data-obras-title></h3>
+      <p class="box-obras-text" data-obras-text></p>
+      <div class="box-obras-thumbs" data-obras-thumbs role="group" aria-label="Fotos e vídeos desta obra"></div>
+      <a class="box-button box-button-light box-obras-cta" data-obras-contact data-servico="box-obra" target="_blank" rel="noopener"><WhatsAppIcon class="w-5 h-5" />Quero um box assim</a>
+    </div>
+    <button type="button" class="box-obras-close" data-obras-close aria-label="Fechar" autofocus><Icon name="close" class="w-6 h-6" /></button>
+  </dialog>
+</div>
+<script src="../scripts/box-obras.ts"></script>
+<style>
+ /* Obra em destaque: o vídeo ocupa a primeira coluna e o texto as outras duas (no celular, vira um cartão). */
+ .box-obra-feature { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin-bottom:28px; color:white; border-radius:24px; }
+ .box-obra-feature:focus-visible { outline:3px solid var(--box-blue,#004a8f); outline-offset:4px; }
+ /* No computador o título fica só no painel ao lado (sem repetir em cima do vídeo). */
+ .box-obra-feature .box-obra-feature-caption { display:none; }
+ .box-obra-feature .box-obra-feature-media::after { opacity:0; }
+ .box-obra-feature-text { grid-column:2 / -1; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding:56px 60px; border-radius:24px; background:radial-gradient(110% 90% at 100% 0%,rgb(0 74 143 / .6),transparent 62%),var(--box-ink,#0a3560); }
+ .box-obra-feature-kicker { font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--color-primary-200,#bae3ff); margin-bottom:20px; }
+ .box-obra-feature-title { font-family:var(--font-serif); font-size:clamp(34px,3.4vw,52px); line-height:1.08; letter-spacing:-.025em; max-width:20ch; text-wrap:balance; }
+ .box-obra-feature-desc { margin-top:20px; max-width:440px; font-size:16px; line-height:1.75; color:rgb(255 255 255 / .78); }
+ .box-obra-feature-text .box-obra-more { margin-top:32px; }
+ .box-obra-feature:hover .box-obra-cover { transform:scale(1.04); }
+ .box-obra-feature:hover .box-obra-more :global(svg) { transform:translateX(4px); }
+ .box-obras-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; padding:0 0 64px; margin:0; list-style:none; }
+ /* Coluna do meio um pouco mais baixa: ritmo de revista, sem virar mosaico. */
+ .box-obras-grid > li:nth-child(3n+2) { transform:translateY(64px); }
+ .box-obra-card { position:relative; display:block; aspect-ratio:4/5; border-radius:24px; overflow:hidden; background:var(--box-ink,#0a3560); isolation:isolate; color:white; -webkit-user-drag:none; }
+ .box-obra-cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+ .box-obra-card:hover .box-obra-cover { transform:scale(1.04); }
+ .box-obra-card::after { content:''; position:absolute; inset:42% 0 0; background:linear-gradient(transparent,rgb(2 16 27 / .84)); pointer-events:none; }
+ .box-obra-card:focus-visible { outline:3px solid var(--box-blue,#004a8f); outline-offset:4px; }
+ .box-obra-badge { position:absolute; top:18px; left:18px; z-index:1; display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; background:rgb(255 255 255 / .94); color:var(--box-ink,#0a3560); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+ .box-obra-caption { position:absolute; inset:auto 0 0; z-index:1; display:flex; flex-direction:column; gap:12px; padding:26px 28px 28px; }
+ .box-obra-title { font-family:var(--font-serif); font-size:clamp(22px,1.9vw,28px); line-height:1.15; letter-spacing:-.01em; text-wrap:balance; }
+ .box-obra-more { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--box-sky,#e0effe); }
+ .box-obra-more :global(svg) { transition:transform .3s; }
+ .box-obra-card:hover .box-obra-more :global(svg) { transform:translateX(4px); }
+
+ /* Janela da obra: tela inteira, foto à esquerda e informações à direita (embaixo no celular). */
+ .box-obras-dialog { width:100vw; height:100svh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#02101b; color:white; overflow:hidden; }
+ .box-obras-dialog[open] { display:grid; grid-template-columns:minmax(0,1fr) 400px; animation:obras-in .25s ease-out both; }
+ .box-obras-dialog::backdrop { background:#02101b; }
+ .box-obras-viewer { position:relative; min-height:0; }
+ /* Grade de uma célula com tamanho fixo: assim a foto e o vídeo cabem inteiros (max-height:100% funciona). */
+ .box-obras-stage { position:absolute; inset:32px 104px; display:grid; grid-template:100% / 100%; place-items:center; touch-action:pan-y; }
+ .box-obras-stage > img,.box-obras-stage > video { grid-area:1/1; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:18px; background:#0a3560; }
+ /* Vídeo: ocupa a altura toda já antes de carregar, no formato dele (--obras-ratio vem do script). */
+ .box-obras-stage > video { height:100%; max-height:none; aspect-ratio:var(--obras-ratio,.5625); object-fit:contain; cursor:pointer; }
+ .box-obras-stage > [hidden] { display:none; }
+ .box-obras-arrow { top:50%; backdrop-filter:none; -webkit-backdrop-filter:none; }
+ .box-obras-arrow[hidden] { display:none; }
+ .box-obras-play { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:rgb(255 255 255 / .94); color:var(--box-ink,#0a3560); }
+ .box-obras-play[hidden],.box-obras-play [hidden] { display:none; }
+ .box-obras-info { display:flex; flex-direction:column; justify-content:center; padding:56px 44px; border-left:1px solid rgb(255 255 255 / .1); background:var(--box-ink,#0a3560); overflow-y:auto; }
+ .box-obras-kicker { font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--color-primary-200,#bae3ff); margin-bottom:18px; }
+ .box-obras-info h3 { font-family:var(--font-serif); font-weight:400; font-size:34px; line-height:1.12; letter-spacing:-.02em; text-wrap:balance; }
+ .box-obras-text { margin-top:16px; font-size:15px; line-height:1.7; color:rgb(255 255 255 / .78); }
+ .box-obras-thumbs { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+ .box-obras-thumbs:empty { display:none; }
+ .box-obras-thumbs :global(button) { position:relative; width:64px; height:64px; padding:0; border-radius:12px; overflow:hidden; border:0; opacity:.55; outline:2px solid transparent; outline-offset:2px; transition:opacity .2s,outline-color .2s; }
+ .box-obras-thumbs :global(button img) { width:100%; height:100%; object-fit:cover; }
+ .box-obras-thumbs :global(button[aria-current='true']) { opacity:1; outline-color:white; }
+ .box-obras-thumbs :global(button:hover) { opacity:.9; }
+ .box-obras-thumbs :global(.box-obras-thumb-play) { position:absolute; inset:0; display:grid; place-items:center; color:white; background:rgb(2 16 27 / .35); }
+ .box-obras-cta { margin-top:32px; align-self:flex-start; }
+ .box-obras-close { position:absolute; top:20px; right:20px; z-index:3; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:white; color:var(--box-ink,#0a3560); border:0; }
+ .box-obras-dialog :is(a,button):focus-visible { outline:3px solid var(--color-primary-300,#7cc4fa); outline-offset:3px; }
+ @keyframes obras-in { from { opacity:0; } to { opacity:1; } }
+
+ @media(max-width:1049px) {
+  .box-obra-feature { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-bottom:22px; }
+  .box-obra-feature-text { grid-column:2; padding:40px 36px; }
+  .box-obras-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; padding-bottom:0; }
+  .box-obras-grid > li:nth-child(3n+2) { transform:none; }
+  .box-obras-dialog[open] { grid-template-columns:minmax(0,1fr) 340px; }
+  .box-obras-stage { inset:24px 84px; }
+  .box-obras-info { padding:48px 32px; }
+ }
+ /* Celular: cartões numa faixa que desliza para o lado; a janela empilha foto e texto. */
+ @media(max-width:767px) {
+  .box-obras-grid { grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:78%; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; padding:0 24px 8px; margin-inline:-24px; scroll-padding-inline:24px; scrollbar-width:none; }
+  .box-obras-grid::-webkit-scrollbar { display:none; }
+  .box-obras-grid > li { scroll-snap-align:start; }
+  .box-obra-card { border-radius:20px; }
+  .box-obra-feature { display:block; margin-bottom:14px; border-radius:20px; }
+  .box-obra-feature-text { display:none; }
+  .box-obra-feature .box-obra-feature-caption { display:flex; }
+  .box-obra-feature .box-obra-feature-media::after { opacity:1; }
+  .box-obra-caption { padding:20px 20px 22px; gap:10px; }
+  .box-obra-title { font-size:22px; }
+  .box-obras-dialog[open] { grid-template-columns:none; grid-template-rows:minmax(0,1fr) auto; }
+  .box-obras-stage { inset:72px 12px 12px; }
+  .box-obras-stage > img,.box-obras-stage > video { border-radius:14px; }
+  .box-obras-arrow { top:calc(50% + 30px); width:44px; height:44px; }
+  .box-obras-arrow.carrossel-seta-anterior { left:18px; }
+  .box-obras-arrow.carrossel-seta-proxima { right:18px; }
+  .box-obras-info { padding:20px 20px calc(20px + env(safe-area-inset-bottom)); border-left:0; max-height:46svh; justify-content:flex-start; }
+  .box-obras-kicker { margin-bottom:10px; }
+  .box-obras-info h3 { font-size:24px; }
+  .box-obras-text { margin-top:8px; font-size:14px; line-height:1.6; }
+  .box-obras-thumbs { margin-top:16px; flex-wrap:nowrap; overflow-x:auto; }
+  .box-obras-thumbs :global(button) { flex:0 0 52px; width:52px; height:52px; border-radius:10px; }
+  .box-obras-cta { margin-top:18px; width:100%; }
+  .box-obras-close { top:14px; right:14px; width:44px; height:44px; }
+ }
+ @media(prefers-reduced-motion:reduce) {
+  .box-obra-cover,.box-obra-more :global(svg) { transition:none; }
+  .box-obra-card:hover .box-obra-cover,.box-obra-feature:hover .box-obra-cover { transform:none; }
+  .box-obras-dialog[open] { animation:none; }
+ }
+</style>

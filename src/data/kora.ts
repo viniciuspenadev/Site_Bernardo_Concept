@@ -4,8 +4,9 @@
 // Para uma build de teste, PUBLIC_KORA_URL e PUBLIC_KORA_FORM_SACADAS sobrescrevem (build args).
 export const kora = {
   url: import.meta.env.PUBLIC_KORA_URL || 'https://kora.bluedigitalhub.com.br',
-  // "Orçamento guiado" da Bernardo no Kora (publicado em 05/10/2026; site autorizado: bernardotecnoglass.com.br).
-  formSacadas: import.meta.env.PUBLIC_KORA_FORM_SACADAS || '87e93tki86xzmrebiv8k',
+  // "Orçamento box" da Bernardo no Kora (troca de 10/12/2026; antes: "Lead - Envidraçamento de Sacada", 87e93tki86xzmrebiv8k).
+  // Site autorizado no Kora: bernardotecnoglass.com.br.
+  formSacadas: import.meta.env.PUBLIC_KORA_FORM_SACADAS || '5bsao8hhhotjgic8ybey',
   // Rastreamento de anúncios do Kora (30/11/2026): guarda o clique do Google Ads e, para quem veio
   // de anúncio, troca o botão de WhatsApp pelo link rastreado do Kora DEPOIS que a conversão do
   // site (ConversionEvents) já contou. Não mostra nada na tela (o chat do Kora está desligado).

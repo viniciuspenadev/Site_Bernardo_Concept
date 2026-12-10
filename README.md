@@ -80,6 +80,8 @@ A seção da sacada usa o vídeo fornecido pelo cliente em tela cheia, com avan�
 
 `/envidracamento-de-sacadas/` é a página de conversão do envidraçamento de sacadas e o destino dos anúncios desse serviço: topo com orçamento guiado em três perguntas (WhatsApp com mensagem pronta ou formulário preenchido), galeria curva em 3D com fotos reais de obras e setas para avançar e voltar (a mesma da página de Box para banheiro), demonstração interativa com o vídeo da sacada, etapas, dúvidas com JSON-LD `FAQPage` e o formulário da home com o serviço já marcado. Estrutura, rastreamento e pendências em [docs/LP-SACADAS.md](docs/LP-SACADAS.md). Execute `node scripts/verify-sacadas.mjs` depois da build. A análise de UI/UX do site está em [docs/ANALISE-UX.md](docs/ANALISE-UX.md).
 
+`/box-para-banheiro/` tem, depois da galeria curva de inspirações, a seção "Veja box que já instalamos" com fotos e vídeos reais de obras (`BoxObrasGallery`). Para acrescentar uma obra, basta editar `src/data/box-obras.ts`; o passo a passo está em [docs/BOX-OBRAS.md](docs/BOX-OBRAS.md).
+
 ## Recuperação do projeto original
 
 O projeto Next.js original está preservado na pasta `concept`. A migração foi feita em uma pasta independente, sem alterar suas fontes ou dependências. Para reverter uma publicação futura, restaurar a imagem/configuração da implantação anterior.

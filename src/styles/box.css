@@ -23,6 +23,9 @@
 .box-button-light:hover { background:var(--box-sky); }
 .box-gallery { padding:96px 0; background:var(--box-soft); }
 .box-reel-heading { text-align:center; margin-bottom:8px; }
+/* Obras entregues (fotos e vídeos reais): o componente BoxObrasGallery cuida dos cartões. */
+.box-obras { padding:112px 0 120px; background:white; }
+.box-obras-head { text-align:center; margin-bottom:56px; }
 .box-small { font-size:11px; line-height:1.8; color:var(--color-secondary-500,#64748b); margin-top:18px; max-width:380px; }
 .box-project { display:grid; grid-template-columns:1fr 1fr; gap:8%; padding-block:112px; align-items:center; }
 .box-project-intro > p:not(.box-kicker) { font-size:16px; line-height:1.8; color:var(--box-muted); max-width:430px; margin-top:28px; }
@@ -59,7 +62,7 @@
 @media(max-width:1050px) { .box-project { gap:5%; } .box-project-form { padding:26px; }   }
 @media(max-width:899px) {
  .box-wrap { width:calc(100% - 48px); } .box-project,.box-faq { grid-template-columns:1fr; gap:40px; padding-block:64px; }
-  .box-gallery { padding:64px 0; }   
+  .box-gallery { padding:64px 0; } .box-obras { padding:72px 0; } .box-obras-head { margin-bottom:36px; }
  .box-project-intro > p:not(.box-kicker) { max-width:560px; }  .box-final { padding-block:64px; }
 }
 @media(max-width:767px) {
