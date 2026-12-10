@@ -16,6 +16,7 @@ import branco from '../assets/tecnoglass/portfolio/box-luxo-branco-v1.png';
 import inox from '../assets/tecnoglass/portfolio/box-luxo-inox-v1.png';
 import fullVidro from '../assets/tecnoglass/portfolio/box-luxo-full-vidro-v1.png';
 import { site, whatsappLink } from '../data/site';
+import { kora } from '../data/kora';
 import { seo } from '../data/seo';
 import { boxPath, boxSeo, boxQuestions } from '../data/box';
 import '../styles/box.css';
@@ -60,7 +61,10 @@ const schema = { '@context': 'https://schema.org', '@graph': [
       </div>
     </section>
     <section id="seu-box" class="box-project box-wrap" aria-labelledby="box-project-title">
-      <div class="box-project-intro"><p class="box-kicker">Vamos trazer para o seu espaço?</p><h2 id="box-project-title">Seu banheiro.<br /><em>Seu ponto de partida.</em></h2><p>Conte um pouco do que você imagina. Suas escolhas acompanham a mensagem para a nossa equipe no WhatsApp.</p><p class="box-project-note">Tem uma foto ou as medidas aproximadas?<br />Envie na conversa. Isso ajuda a entender o ambiente.</p></div>
+      <div class="box-project-intro"><p class="box-kicker">Vamos trazer para o seu espaço?</p><h2 id="box-project-title">Seu banheiro.<br /><em>Seu ponto de partida.</em></h2><p>{kora.formBox ? 'Conte um pouco do que você imagina. A nossa equipe recebe o seu pedido e chama você no WhatsApp.' : 'Conte um pouco do que você imagina. Suas escolhas acompanham a mensagem para a nossa equipe no WhatsApp.'}</p><p class="box-project-note">Tem uma foto ou as medidas aproximadas?<br />Envie na conversa. Isso ajuda a entender o ambiente.</p></div>
+      <!-- Formulário do Kora ("Orçamento box", data/kora.ts). O f.js põe o formulário aqui quando ele
+           abre; até lá — e se não abrir — ficam as 3 perguntas que levam ao WhatsApp. -->
+      <div class="box-kora-form" data-kora-form={kora.formBox || undefined} data-title="Orçamento de box para banheiro">
       <form class="box-project-form" data-box-form>
         <fieldset><legend><span>01</span> Em que momento está o seu projeto?</legend><div class="box-radio-row"><label><input type="radio" name="momento" value="Instalação nova" checked /><span>Instalação nova</span></label><label><input type="radio" name="momento" value="Trocar o box atual" /><span>Trocar o box atual</span></label></div></fieldset>
         <div class="box-field"><label for="box-abertura"><span>02</span> Qual abertura você imagina?</label><select id="box-abertura" name="abertura"><option>Quero orientação da equipe</option><option>De correr</option><option>De abrir</option></select><small>A solução será confirmada conforme o espaço disponível.</small></div>
@@ -68,6 +72,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [
         <a class="box-button" href={contact} data-box-quote data-servico="box-projeto" target="_blank" rel="noopener"><WhatsAppIcon class="w-5 h-5" />Conversar sobre meu projeto <span aria-hidden="true">↗</span></a>
         <p class="box-small">Você será direcionado ao WhatsApp. O envio da mensagem é feito por você.</p>
       </form>
+      </div>
+      {kora.formBox && <script is:inline async src={`${kora.url}/f.js`}></script>}
     </section>
     <BoxContactFeature />
     <section id="duvidas" class="box-faq box-wrap"><div><p class="box-kicker">Antes de escolher</p><h2>Uma boa escolha<br />começa com <em>clareza.</em></h2></div><div>{boxQuestions.map(item => <details><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div></section>
