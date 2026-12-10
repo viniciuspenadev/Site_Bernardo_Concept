@@ -1,6 +1,5 @@
 ---
-import WhatsAppIcon from '../WhatsAppIcon.astro';
-import { whatsappLink } from '../../data/site';
+import WhatsAppCta from '../WhatsAppCta.astro';
 import { sacadasMensagens } from '../../data/sacadas';
 import { kora } from '../../data/kora';
 
@@ -9,14 +8,12 @@ import { kora } from '../../data/kora';
 // não autorizado no Kora) — fica o cartão do WhatsApp abaixo. O envio vira conversão de
 // formulário no Google Ads (ConversionEvents ouve o evento kora:form-submitted).
 ---
-<div class="lp-kora-form" id="orcamento-guiado" data-kora-form={kora.formSacadas} data-title="Orçamento de envidraçamento de sacada">
-  <div class="lp-wizard">
-    <p class="lp-wizard-kicker">Orçamento sem compromisso</p>
-    <h2 class="lp-wizard-title">Peça seu orçamento</h2>
-    <p class="lp-wizard-sub">Fale direto com a equipe pelo WhatsApp.</p>
-    <a class="lp-btn lp-btn-wa lp-btn-block mt-5" href={whatsappLink(sacadasMensagens.geral)} target="_blank" rel="noopener" data-servico="sacadas-guiado">
-      <WhatsAppIcon class="w-5 h-5" />Pedir orçamento no WhatsApp
-    </a>
+<div class="sacadas-kora-top" id="orcamento-guiado" data-kora-form={kora.formSacadas || undefined} data-title="Orçamento de envidraçamento de sacada — topo">
+  <div class="sacadas-kora-fallback">
+    <h2>Peça seu orçamento</h2>
+    <p>Fale direto com a equipe pelo WhatsApp.</p>
+    <WhatsAppCta servico="sacadas-guiado" message={sacadasMensagens.geral} label="Pedir orçamento no WhatsApp" />
+    <a class="sacadas-kora-alternative" href="#orcamento">Ou preencha o formulário abaixo <span aria-hidden="true">↓</span></a>
   </div>
 </div>
-<script is:inline async src={`${kora.url}/f.js`}></script>
+{kora.formSacadas && <script is:inline async src={`${kora.url}/f.js`}></script>}

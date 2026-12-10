@@ -1,5 +1,35 @@
 # Landing page de envidraçamento de sacadas — 01/10/2026
 
+## Layout vigente — 10/12/2026
+
+A página agora compartilha `box.css`, `Navbar`, `HeroPhoto`, `WhatsAppCta` e
+`CurvedProjectGallery` com a página de box. Os ajustes exclusivos estão em
+`src/styles/sacadas-editorial.css`; a composição está diretamente em
+`src/pages/envidracamento-de-sacadas.astro`.
+
+Ordem atual: hero amplo, galeria de obras reais, projeto e formulário, etapas,
+contato com imagem lateral, manutenção/acústica, dúvidas e CTA final.
+O formulário Kora de sacadas aparece no hero (`#orcamento-guiado`) e também
+em `#orcamento` (`#orcamento-projeto`). O carregador é incluído uma única vez
+e monta os dois embeds. Se não carregar, o topo oferece WhatsApp e acesso ao
+formulário abaixo, onde o `LeadForm` permanece disponível como alternativa.
+Manutenção e acústica aparecem em dois cards com ícones e chamadas próprias.
+As respostas do FAQ e o JSON-LD continuam usando os mesmos dados.
+
+Etapas "Do primeiro contato à sacada pronta" (`#como-funciona`, script
+`src/scripts/sacadas-steps.ts`, pedido de 10/12/2026): uma linha azul corre pelas 4 etapas
+conforme a página rola, e cada etapa alcançada ganha o check verde. No computador (4 colunas
+e tela alta o bastante para a seção caber abaixo do cabeçalho) a seção fica parada na tela
+(`position: sticky`) por cerca de 2 telas de rolagem e depois a página segue; a rolagem nunca
+é presa. Em tablet e celular as etapas ficam em coluna e a linha desce pela esquerda junto com
+a leitura, sem parar a página. Em tela baixa, a linha corre enquanto a seção passa. Com
+"reduzir movimento", tudo aparece concluído; sem JavaScript, só a linha cinza e os números.
+
+As seções de demonstração e empresa e os subtítulos superiores foram removidos.
+O cabeçalho e os botões seguem a página de box, sem a antiga barra fixa mobile.
+Os componentes `Sacadas*` anteriores e `sacadas.css` não são mais importados por
+esta página. As descrições abaixo registram a implementação anterior.
+
 Página: `/envidracamento-de-sacadas/`. É o destino dos anúncios de sacada e, ao mesmo tempo,
 a página de serviço "Sacadas" proposta em [SEO-GEO.md](SEO-GEO.md).
 

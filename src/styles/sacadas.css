@@ -34,6 +34,7 @@
 .lp-eyebrow-center::after { content: ''; width: 2.5rem; height: 1px; background: currentColor; opacity: .55; flex: none; }
 .lp-h2 { margin-top: 1.25rem; font-family: var(--lp-serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.1; letter-spacing: -.02em; color: var(--lp-navy); text-wrap: balance; }
 .lp-h2 em { display: block; font-style: italic; color: var(--lp-muted); }
+.lp-h2:first-child { margin-top: 0; }
 .lp-lead { font-size: 1.125rem; line-height: 1.7; color: var(--lp-text); }
 .lp-section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
 .lp-soft { background: var(--lp-soft); }

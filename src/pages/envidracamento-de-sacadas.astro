@@ -1,42 +1,119 @@
 ---
-import '../styles/sacadas.css';
+import { Image } from 'astro:assets';
+import '../styles/box.css';
+import '../styles/sacadas-editorial.css';
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
-import SacadasHeader from '../components/sacadas/SacadasHeader.astro';
-import SacadasHero from '../components/sacadas/SacadasHero.astro';
-import SacadasObras from '../components/sacadas/SacadasObras.astro';
-import SacadasDemo from '../components/sacadas/SacadasDemo.astro';
-import SacadasProcess from '../components/sacadas/SacadasProcess.astro';
-import SacadasMore from '../components/sacadas/SacadasMore.astro';
-import SacadasTrust from '../components/sacadas/SacadasTrust.astro';
-import SacadasFaq from '../components/sacadas/SacadasFaq.astro';
-import SacadasContact from '../components/sacadas/SacadasContact.astro';
-import StickyCta from '../components/sacadas/StickyCta.astro';
-import { sacadasSeo } from '../data/sacadas';
+import Navbar from '../components/Navbar.astro';
+import HeroPhoto from '../components/HeroPhoto.astro';
+import WhatsAppCta from '../components/WhatsAppCta.astro';
+import CurvedProjectGallery from '../components/CurvedProjectGallery.astro';
+import LeadForm from '../components/LeadForm.astro';
+import KoraForm from '../components/sacadas/KoraForm.astro';
+import Icon from '../components/Icon.astro';
+import heroWide from '../assets/tecnoglass/sacadas/sacada-fechada-desktop-v1.jpg';
+import premium from '../assets/tecnoglass/portfolio/sacada-premium-v1.png';
+import manutencaoImage from '../assets/tecnoglass/sacadas/manutencao-perspectiva-v1.png';
+import acusticaImage from '../assets/tecnoglass/sacadas/acustica-perspectiva-v1.png';
+import { kora } from '../data/kora';
+import { whatsappLink } from '../data/site';
+import { sacadasSeo, sacadasMensagens, sacadasEtapas, sacadasManutencao, sacadasDuvidas, sacadasServicosFormulario } from '../data/sacadas';
+import { sacadasObras, mensagemObra } from '../data/sacadas-obras';
 import { sacadasStructuredData } from '../data/seo';
 
-// Landing page de envidraçamento de sacadas: destino dos anúncios de sacada e página
-// de serviço para a busca orgânica. Estrutura e decisões em docs/LP-SACADAS.md.
-// O botão flutuante fica desligado: no celular a barra fixa (StickyCta) faz o papel
-// dele, e no desktop o cabeçalho fixo já traz o botão de orçamento.
+// Mesma base visual da página de box; as fotos e os conteúdos são de sacadas.
+const obras = sacadasObras.map(obra => ({
+  image: obra.src, title: obra.titulo, alt: obra.alt,
+  slug: obra.slug, position: obra.posicao, contact: whatsappLink(mensagemObra(obra.titulo)),
+}));
 ---
 <Layout title={sacadasSeo.title} description={sacadasSeo.description} floatingWhatsapp={false}>
-  <!-- Marca o documento antes de qualquer seção ser desenhada: os blocos que só
-       funcionam com JavaScript (orçamento guiado, dica de arrastar, galeria de obras)
-       dependem disso. -->
-  <script is:inline>document.documentElement.classList.add('js');</script>
-  <SacadasHeader />
-  <main id="conteudo" class="lp">
-    <SacadasHero />
-    <SacadasObras />
-    <SacadasDemo />
-    <SacadasProcess />
-    <SacadasMore />
-    <SacadasTrust />
-    <SacadasFaq />
-    <SacadasContact />
+  <Navbar />
+  <main id="conteudo" class="box-page sacadas-page">
+    <section class="box-hero" aria-labelledby="sacadas-hero-title">
+      <HeroPhoto desktop={heroWide} mobile={premium} alt="Sacada envidraçada com vista panorâmica para a cidade" eager />
+      <div class="hero-shade absolute inset-0" aria-hidden="true"></div>
+      <div class="box-hero-content sacadas-hero-grid container mx-auto px-6 lg:px-12">
+        <div class="box-hero-copy">
+          <h1 id="sacadas-hero-title">Envidraçamento<br />de sacadas.<br /><em>Mais espaço para viver.</em></h1>
+          <p class="box-lead">Proteção contra chuva, vento e poeira, com a vista fazendo parte do ambiente. Envidraçamento de sacadas na Grande São Paulo, pensado para o seu espaço.</p>
+          <div class="box-actions"><WhatsAppCta servico="sacadas-topo" message={sacadasMensagens.geral} label="Pedir orçamento" variant="light" /></div>
+        </div>
+        <KoraForm />
+      </div>
+    </section>
+    <section id="obras" class="box-gallery" aria-labelledby="sacadas-gallery-title">
+      <div class="box-wrap box-reel-heading"><h2 id="sacadas-gallery-title">Veja sacadas que<br /><em>já envidraçamos.</em></h2></div>
+      <CurvedProjectGallery projects={obras} shape="story" servico="sacadas-obra" label="Galeria interativa de obras entregues" ctaLabel="Quero uma assim" openEvent="obra_sacada_abrir" />
+      <div class="box-wrap sacadas-gallery-contact"><p>Imagine essa transformação no seu espaço.</p><WhatsAppCta servico="sacadas-obras" message={sacadasMensagens.obras} label="Conversar sobre minha sacada" /></div>
+    </section>
+    <section id="orcamento" class="box-project box-wrap" aria-labelledby="sacadas-project-title">
+      <div class="box-project-intro">
+        <h2 id="sacadas-project-title">Sua sacada.<br /><em>Seu ponto de partida.</em></h2>
+        <p>Conte um pouco do que você imagina. A nossa equipe recebe o seu pedido e conversa com você sobre as possibilidades para o seu espaço.</p>
+        <p class="box-project-note">Tem fotos ou medidas aproximadas?<br />Envie na conversa. O padrão do condomínio também ajuda a orientar o projeto.</p>
+        <WhatsAppCta class="mt-8" servico="sacadas-guiado" message={sacadasMensagens.geral} label="Prefiro falar pelo WhatsApp" />
+      </div>
+      <div id="orcamento-projeto" class="sacadas-project-form" data-kora-form={kora.formSacadas || undefined} data-title="Orçamento de envidraçamento de sacada — seu projeto">
+        <LeadForm servicos={sacadasServicosFormulario} servicoPadrao="Envidraçamento de sacada" class="sacadas-lead-form" />
+      </div>
+    </section>
+    {/* Etapas (10/12/2026): no computador a seção fica parada na tela enquanto a rolagem corre a
+        linha azul e marca cada etapa com o check verde; no celular a linha desce junto com a leitura.
+        Comportamento em src/scripts/sacadas-steps.ts. */}
+    <section id="como-funciona" class="sacadas-process" aria-labelledby="sacadas-process-title" data-steps>
+      <div class="sacadas-process-pin" data-steps-pin>
+        <div class="box-wrap" data-steps-content>
+          <h2 id="sacadas-process-title">Do primeiro contato<br /><em>à sacada pronta.</em></h2>
+          <div class="sacadas-steps-wrap">
+            <div class="sacadas-steps-track" data-steps-track aria-hidden="true"><span class="sacadas-steps-fill" data-steps-fill></span></div>
+            <ol class="sacadas-steps">{sacadasEtapas.map((etapa, index) => <li data-step><span class="sacadas-step-marker" data-step-marker aria-hidden="true"><span class="sacadas-step-number">{String(index + 1).padStart(2, '0')}</span><svg class="sacadas-step-check" viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.6 3.6 7.4-8.2" /></svg></span><h3>{etapa.titulo}</h3><p>{etapa.texto}</p></li>)}</ol>
+          </div>
+          <div class="sacadas-process-foot"><p>O envidraçamento acompanha o padrão aprovado pelo condomínio, incluindo a cor dos perfis e do vidro.</p><WhatsAppCta servico="sacadas-processo" message={sacadasMensagens.geral} label="Começar meu projeto" /></div>
+        </div>
+      </div>
+    </section>
+    <section id="fale-sobre-sua-sacada" class="sacadas-feature" aria-labelledby="sacadas-feature-title">
+      <div class="box-wrap sacadas-feature-layout">
+        <figure class="sacadas-feature-art"><Image src={premium} alt="Inspiração de sacada ampla com folhas de vidro recolhidas e vista para a cidade" format="webp" widths={[480,800,1120]} sizes="(min-width: 900px) 50vw, 100vw" quality={90} loading="lazy" /></figure>
+        <div class="sacadas-feature-copy">
+          <h2 id="sacadas-feature-title">Uma nova forma<br /><em>de viver a sua sacada.</em></h2>
+          <p>Um café com vista, uma pausa no dia ou mais espaço para receber. O vidro conecta a sacada à rotina da casa, valorizando a luz e a paisagem.</p>
+          <p>Conte o que você imagina. Nossa equipe ajuda a definir o fechamento e os acabamentos de acordo com o seu ambiente e o padrão do prédio.</p>
+          <WhatsAppCta servico="sacadas-perspectiva-contato" message={sacadasMensagens.geral} label="Fale conosco" />
+        </div>
+      </div>
+    </section>
+    <section id="manutencao" class="sacadas-care box-wrap" aria-labelledby="sacadas-care-title">
+      <div class="sacadas-care-heading"><h2 id="sacadas-care-title">Manutenção e<br /><em>soluções acústicas.</em></h2><p class="sacadas-section-lead">Cuidado com a sacada que você já tem. Novas possibilidades para o conforto da sua casa.</p></div>
+      <div class="sacadas-care-options">
+        <article class="sacadas-care-card">
+          <figure class="sacadas-care-art"><Image src={manutencaoImage} alt="Composição ilustrativa de sacada com folhas de vidro retráteis e trilhos em perspectiva, ultrapassando a moldura" format="webp" widths={[400,640,960]} sizes="(min-width: 900px) 42vw, 90vw" quality={90} loading="lazy" /></figure>
+          <div class="sacadas-care-body">
+          <h3>Manutenção de sacadas</h3>
+          <p>Ajustes e reparos para cuidar do funcionamento da sua sacada envidraçada.</p>
+          <ul>{sacadasManutencao.map(item => <li><Icon name="check" class="w-4 h-4" /><span>{item}</span></li>)}</ul>
+          <a class="sacadas-care-link" href={whatsappLink(sacadasMensagens.manutencao)} target="_blank" rel="noopener" data-servico="sacadas-manutencao">Agendar manutenção<Icon name="arrow" class="w-5 h-5" /></a>
+          </div>
+        </article>
+        <article class="sacadas-care-card">
+          <figure class="sacadas-care-art"><Image src={acusticaImage} alt="Composição ilustrativa de janela acústica em ambiente com madeira e poltrona, com o caixilho ultrapassando a moldura" format="webp" widths={[400,640,960]} sizes="(min-width: 900px) 42vw, 90vw" quality={90} loading="lazy" /></figure>
+          <div class="sacadas-care-body">
+          <h3>Sacadas e janelas acústicas</h3>
+          <p>Mais tranquilidade para descansar, trabalhar e aproveitar a sua casa. Conheça as soluções para reduzir o ruído em sacadas e janelas.</p>
+          <p>Conte onde o barulho mais incomoda. Nossa equipe orienta você sobre as possibilidades para o seu ambiente.</p>
+          <a class="sacadas-care-link" href={whatsappLink(sacadasMensagens.acustica)} target="_blank" rel="noopener" data-servico="sacadas-acustica">Conversar sobre conforto acústico<Icon name="arrow" class="w-5 h-5" /></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="duvidas" class="box-faq box-wrap" aria-labelledby="sacadas-faq-title">
+      <div><h2 id="sacadas-faq-title">Antes de envidraçar,<br /><em>vale saber.</em></h2><p class="sacadas-section-lead">Não encontrou a sua dúvida? Nossa equipe ajuda você a escolher com clareza.</p><WhatsAppCta class="mt-8" servico="sacadas-duvidas" message={sacadasMensagens.duvida} label="Tirar uma dúvida" /></div>
+      <div>{sacadasDuvidas.map(item => <details><summary>{item.pergunta}<span aria-hidden="true">+</span></summary><p>{item.resposta}</p></details>)}</div>
+    </section>
+    <section class="box-final"><div class="box-wrap"><h2>Vamos imaginar<br /><em>a sua nova sacada?</em></h2><WhatsAppCta class="mt-9" servico="sacadas-final" message={sacadasMensagens.geral} label="Fale com a Bernardo Tecnoglass" variant="light" /><a class="box-other" href="/box-para-banheiro/">Conheça também nossas soluções para box de banheiro →</a></div></section>
   </main>
   <Footer />
-  <StickyCta />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(sacadasStructuredData).replace(/</g, '\\u003c')} />
+  <script src="../scripts/sacadas-steps.ts"></script>
 </Layout>
