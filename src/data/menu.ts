@@ -26,14 +26,14 @@ export interface MenuItem {
 
 export const solucoesMenu: MenuItem[] = [
   {
-    title: 'Box para banheiro', href: boxPath, image: box, position: '50% 42%',
-    description: 'Transparência e acabamento que combinam com o seu banheiro.',
-    alt: 'Box de vidro com perfis pretos em banheiro com revestimento amadeirado',
-  },
-  {
     title: 'Envidraçamento de sacadas', href: sacadasPath, image: sacada, position: '50% 50%',
     description: 'Envidraçamento, manutenção e janelas acústicas.',
     alt: 'Sacada envidraçada com perfis pretos e vista para prédios e árvores',
+  },
+  {
+    title: 'Box para banheiro', href: boxPath, image: box, position: '50% 42%',
+    description: 'Transparência e acabamento que combinam com o seu banheiro.',
+    alt: 'Box de vidro com perfis pretos em banheiro com revestimento amadeirado',
   },
   {
     title: 'Esquadrias, portas e janelas', href: '/#solucao-esquadrias', mobileHref: '/#solucao-esquadrias-mobile', image: fachada, position: '50% 58%',
