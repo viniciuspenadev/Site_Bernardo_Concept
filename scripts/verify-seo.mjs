@@ -16,7 +16,7 @@ const graph = JSON.parse(json[1])['@graph'];
 const organization = graph.find(item => item['@type'] === 'Organization');
 assert.equal(organization.name, 'Bernardo Tecnoglass');
 assert.equal(organization.areaServed.name, 'Grande São Paulo');
-assert.equal(organization.hasOfferCatalog.itemListElement.length, 13);
+assert.equal(organization.hasOfferCatalog.itemListElement.length, 15);
 assert.equal(organization.aggregateRating, undefined, 'Não incluir avaliações inventadas');
 assert.match(robots, /Allow: \//);
 if (base) {
@@ -31,4 +31,4 @@ if (base) {
   assert.ok(!robots.includes('Sitemap:'));
   assert.ok(!sitemap.includes('<loc>'));
 }
-console.log(`SEO validado: ${base ? 'publicação simulada' : 'prévia'}, H1, metadados, 13 serviços, JSON-LD, robots e sitemap.`);
+console.log(`SEO validado: ${base ? 'publicação simulada' : 'prévia'}, H1, metadados, 15 serviços, JSON-LD, robots e sitemap.`);

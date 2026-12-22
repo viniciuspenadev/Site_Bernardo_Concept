@@ -34,7 +34,7 @@ definido uma única vez em `src/data/site.ts`.
 | Carregamento de `/whatsapp` | `ver_pagina_whatsapp` com `servico` — **somente GA4, nenhuma conversão** |
 | Orçamento guiado, demonstração e galeria de obras da página de sacadas | `orcamento_guiado_inicio`, `orcamento_guiado_passo`, `orcamento_guiado_resumo`, `orcamento_guiado_formulario`, `demo_sacada_interacao`, `obra_sacada_abrir` — **somente GA4, nenhuma conversão** |
 
-Valores de `data-servico` em uso: `hero`, `esquadrias`, `portoes`, `vidros`, `sacadas`,
+Valores de `data-servico` em uso: `hero`, `sacadas`, `box`, `esquadrias`, `portoes`, `vidros`,
 `flutuante`, `contato`, `rodape`, `rodape-lista`, `obrigado`, `formulario-falhou`, os
 sete valores de `?servico=` da página `/whatsapp` e, na página de sacadas,
 `sacadas-cabecalho`, `sacadas-topo`, `sacadas-guiado`, `sacadas-obras`, `sacadas-obra`,
@@ -132,11 +132,11 @@ para o SEO local. Confirmar com o cliente qual é o endereço onde de fato se at
 **`mapsUrl` é provisório**: uma busca por nome + endereço. Substituir pelo link curto do
 botão "Compartilhar" do Perfil, que aponta para a ficha exata.
 
-**Horário preenchido** em 20/09/2026, informado pelo cliente:
+**Horário preenchido**, informado pelo cliente (segunda a sexta atualizado em 22/12/2026; sábado, em 20/09/2026):
 
 | Dias | Horário | schema.org |
 | --- | --- | --- |
-| Segunda a sexta | 08:00 – 20:00 | `Mo-Fr 08:00-20:00` |
+| Segunda a sexta | 09:00 – 17:00 | `Mo-Fr 09:00-17:00` |
 | Sábado | 09:00 – 13:00 | `Sa 09:00-13:00` |
 | Domingo | Fechado | não declarado (dia omitido = fechado) |
 

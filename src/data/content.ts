@@ -1,4 +1,5 @@
 import { media } from './media';
+import { boxPath } from './box';
 import { sacadasPath } from './sacadas';
 
 // Ordem do carrossel definida pelo cliente: fachada, portões e pele de vidro.
@@ -32,36 +33,45 @@ export const features = [
 ] as const;
 
 // Lista completa fornecida pelo cliente; não inferir materiais da foto do portão.
+// Ordem pedida pelo cliente em 22/12/2026: sacadas em primeiro e box (novo item) em segundo.
 export const serviceGroups = [
   {
-    id: 'esquadrias', number: '01', title: 'Esquadrias, portas e janelas', icon: 'window',
-    description: 'Janelas e janelas integradas, portas de correr e portas de alumínio e ACM para compor as aberturas do seu projeto.',
-    items: ['Janelas e janelas integradas', 'Portas de alumínio e ACM', 'Portas de correr'],
-    whatsappMessage: 'Olá! Vim pelo site e gostaria de um orçamento de esquadrias, portas e janelas.',
-    ctaLabel: 'Orçamento de esquadrias',
-  },
-  {
-    id: 'portoes', number: '02', title: 'Portões de alumínio, ACM e aço', icon: 'gate',
-    description: 'A Bernardo Tecnoglass trabalha com portões de alumínio e ACM, além de portões de ferro em aço galvanizado.',
-    items: ['Portões de alumínio e ACM', 'Portões de ferro (aço galvanizado)'],
-    whatsappMessage: 'Olá! Vim pelo site e gostaria de um orçamento de portão em alumínio, ACM ou aço galvanizado.',
-    ctaLabel: 'Orçamento de portões',
-  },
-  {
-    id: 'vidros', number: '03', title: 'Pele de vidro, box e coberturas', icon: 'layers',
-    description: 'Soluções em vidro para fachadas, banheiros e áreas externas: pele de vidro, box para banheiro, guarda-corpos, coberturas e divisões de ambientes.',
-    items: ['Guarda-corpo', 'Coberturas', 'Divisão de ambientes', 'Box para banheiro', 'Pele de vidro'],
-    whatsappMessage: 'Olá! Vim pelo site e gostaria de um orçamento em vidro: pele de vidro, box, guarda-corpo ou cobertura.',
-    ctaLabel: 'Orçamento em vidro',
-  },
-  {
-    id: 'sacadas', number: '04', title: 'Envidraçamento e manutenção de sacadas', icon: 'building',
+    id: 'sacadas', number: '01', title: 'Envidraçamento e manutenção de sacadas', icon: 'building',
     description: 'Envidraçamento e manutenção de sacadas, além de soluções para sacadas e janelas acústicas.',
     items: ['Envidraçamento de sacadas', 'Manutenção de sacadas', 'Sacadas e janelas acústicas'],
     whatsappMessage: 'Olá! Vim pelo site e gostaria de um orçamento de envidraçamento ou manutenção de sacada.',
     ctaLabel: 'Orçamento de sacadas',
     // Serviço com página própria: link em Soluções e no rodapé.
     pagina: { href: sacadasPath, label: 'Conheça o envidraçamento' },
+  },
+  {
+    id: 'box', number: '02', title: 'Box para banheiros', icon: 'layers',
+    description: 'Box de vidro de correr ou de abrir, com perfis e acabamentos que combinam com o seu banheiro.',
+    items: ['Box para banheiro de correr', 'Box para banheiro de abrir', 'Troca do box atual'],
+    whatsappMessage: 'Olá! Vim pelo site e gostaria de um orçamento de box para banheiro.',
+    ctaLabel: 'Orçamento de box',
+    pagina: { href: boxPath, label: 'Conheça os boxes' },
+  },
+  {
+    id: 'esquadrias', number: '03', title: 'Esquadrias, portas e janelas', icon: 'window',
+    description: 'Janelas e janelas integradas, portas de correr e portas de alumínio e ACM para compor as aberturas do seu projeto.',
+    items: ['Janelas e janelas integradas', 'Portas de alumínio e ACM', 'Portas de correr'],
+    whatsappMessage: 'Olá! Vim pelo site e gostaria de um orçamento de esquadrias, portas e janelas.',
+    ctaLabel: 'Orçamento de esquadrias',
+  },
+  {
+    id: 'portoes', number: '04', title: 'Portões de alumínio, ACM e aço', icon: 'gate',
+    description: 'A Bernardo Tecnoglass trabalha com portões de alumínio e ACM, além de portões de ferro em aço galvanizado.',
+    items: ['Portões de alumínio e ACM', 'Portões de ferro (aço galvanizado)'],
+    whatsappMessage: 'Olá! Vim pelo site e gostaria de um orçamento de portão em alumínio, ACM ou aço galvanizado.',
+    ctaLabel: 'Orçamento de portões',
+  },
+  {
+    id: 'vidros', number: '05', title: 'Pele de vidro e coberturas', icon: 'layers',
+    description: 'Soluções em vidro para fachadas, ambientes internos e áreas externas: pele de vidro, guarda-corpos, coberturas e divisões de ambientes.',
+    items: ['Guarda-corpo', 'Coberturas', 'Divisão de ambientes', 'Pele de vidro'],
+    whatsappMessage: 'Olá! Vim pelo site e gostaria de um orçamento em vidro: pele de vidro, guarda-corpo ou cobertura.',
+    ctaLabel: 'Orçamento em vidro',
   },
 ] as const;
 

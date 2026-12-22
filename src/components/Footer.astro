@@ -38,6 +38,7 @@ const tituloLocal = temEndereco ? 'Nossa Fábrica' : 'Atendimento';
       <div class="flex flex-col items-start gap-5 shrink-0 lg:items-end">
         <p class="footer-label">Orçamento sem compromisso</p>
         <a href={telHref} class="footer-phone">{site.phoneDisplay}</a>
+        {site.email && <a href={`mailto:${site.email}`} class="footer-link text-sm sm:text-base">{site.email}</a>}
         <a
           href={whatsappLink(footerMessage)}
           target="_blank"
@@ -62,7 +63,6 @@ const tituloLocal = temEndereco ? 'Nossa Fábrica' : 'Atendimento';
         <h2 class="footer-label mb-5">Soluções</h2>
         <ul class="space-y-3 text-sm text-primary-200">
           {serviceGroups.map(grupo => <li>{'pagina' in grupo ? <a href={grupo.pagina.href} class="footer-link">{grupo.title}</a> : grupo.title}</li>)}
-          <li><a href="/box-para-banheiro/" class="footer-link">Box para banheiro</a></li>
         </ul>
       </div>
 
@@ -80,7 +80,11 @@ const tituloLocal = temEndereco ? 'Nossa Fábrica' : 'Atendimento';
             </a>
           </li>
           {site.email && (
-            <li><a class="footer-link" href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li>
+              <a class="footer-link inline-flex items-center gap-2.5" href={`mailto:${site.email}`}>
+                <Icon name="mail" class="w-4 h-4 shrink-0" />Enviar e-mail
+              </a>
+            </li>
           )}
           {site.socialLinks.map(link => (
             <li><a class="footer-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></li>

@@ -8,7 +8,8 @@ export const site = {
   // Número único de atendimento: usado no WhatsApp, no telefone do cabeçalho e no rodapé.
   whatsapp: '5511997872634',
   phoneDisplay: '(11) 99787-2634',
-  email: '',
+  // Informado pelo cliente em 22/12/2026. Aparece no rodapé e no JSON-LD.
+  email: 'comercial@bernardotecnoglass.com.br',
   socialLinks: [] as { label: string; href: string }[],
 };
 
@@ -47,13 +48,14 @@ export const nap = {
 };
 
 /**
- * Horário exibido no rodapé, informado pelo cliente em 20/09/2026.
+ * Horário exibido no rodapé. Segunda a sexta: 09h às 17h, informado pelo cliente em 22/12/2026
+ * (antes, 08h às 20h). Sábado segue o informado em 20/09/2026.
  * Domingo entra como "Fechado" por dedução: só foram informados segunda a sábado.
  * Precisa bater com o Perfil da Empresa no Google — horário divergente entre site e
  * Perfil confunde o visitante e prejudica o SEO local.
  */
 export const openingHours: { days: string; time: string }[] = [
-  { days: 'Seg. a sex.', time: '08:00 – 20:00' },
+  { days: 'Seg. a sex.', time: '09:00 – 17:00' },
   { days: 'Sábado', time: '09:00 – 13:00' },
   { days: 'Domingo', time: 'Fechado' },
 ];
@@ -66,7 +68,7 @@ export const openingHours: { days: string; time: string }[] = [
  * Dias: Mo Tu We Th Fr Sa Su. Ex.: 'Mo-Fr 08:00-18:00'
  */
 export const openingHoursSchema: string[] = [
-  'Mo-Fr 08:00-20:00',
+  'Mo-Fr 09:00-17:00',
   'Sa 09:00-13:00',
 ];
 

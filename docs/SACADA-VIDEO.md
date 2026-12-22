@@ -29,5 +29,5 @@ O vídeo carrega quando a seção se aproxima da tela. Buscas pendentes são agr
 
 - `npm run build`: tipos e build sem erros.
 - `node scripts/verify-balcony.mjs`: relação rolagem/frame, reversão, último frame, intervalos dos textos, ausência de sobreposição e referência ao poster.
-- `node scripts/verify-seo.mjs`: H1, metadados, catálogo com 13 serviços, JSON-LD, robots e sitemap.
+- `node scripts/verify-seo.mjs`: H1, metadados, catálogo com 15 serviços, JSON-LD, robots e sitemap.
 - Navegador: desktop 1440 × 900 e mobile 390 × 844; vídeo avançando e voltando, intervalo sem texto, mensagem final, entrada da próxima seção e ausência de transbordamento horizontal.

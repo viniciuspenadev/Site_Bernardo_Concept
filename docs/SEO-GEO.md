@@ -8,7 +8,7 @@ Marca confirmada: Bernardo Tecnoglass. Área atendida confirmada: Grande São Pa
 - Um H1 visível: Vidros e esquadrias na Grande São Paulo.
 - Títulos de serviços e cartões descritivos, sem repetição artificial de cidades.
 - Região de atendimento no conteúdo visível e nos dados estruturados.
-- JSON-LD Organization com os 13 serviços efetivamente informados. Sem avaliações, certificações, endereço ou números de obras inventados.
+- JSON-LD Organization com os 15 serviços efetivamente informados. Sem avaliações, certificações, endereço ou números de obras inventados.
 - Canonical, og:url e WebSite usam apenas o domínio configurado.
 - robots.txt e sitemap.xml gerados no build; sitemap divulga somente URLs liberadas para indexação.
 - Prévia em noindex, follow. A versão de desenvolvimento não deve competir com o site público.
