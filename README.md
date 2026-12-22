@@ -28,6 +28,7 @@ A build gera o site estático em `dist/`. Não há servidor React/Next.js em pro
 - `src/data/media.ts`: imagens do topo, apresentação e sequência visual.
 - `src/data/projects.ts`: fotos, categorias e textos da galeria.
 - `src/data/content.ts`: textos dos destaques e os 15 serviços informados pelo cliente, na ordem da seção Soluções.
+- `src/pages/politica-de-privacidade.astro` e `src/data/privacidade.ts`: Política de Privacidade (LGPD) e data da última atualização. Revisar sempre que uma ferramenta que recebe dados do visitante entrar ou sair do site.
 - `src/data/sacadas.ts`: textos, orçamento guiado e dúvidas da landing page de sacadas.
 - `src/data/sacadas-obras.ts` e `src/assets/tecnoglass/sacadas/obras/`: fotos reais e legendas do portfólio de sacadas.
 - `src/components/Brand.astro`: logo oficial (desde 04/12/2026). Arquivos em `src/assets/tecnoglass/logo/`: `logo-b-tecnoglass-original.webp` (enviado pelo cliente, já sem fundo), `-cor.png` (recortado) e `-branco.png` (para fundos escuros: topo do cabeçalho e rodapé).

@@ -6,6 +6,7 @@
 .sacadas-page .sacadas-hero-grid h1 { font-size:clamp(40px,4.4vw,64px); text-wrap:balance; }
 @media(min-width:640px) { .sacadas-hero-place { white-space:nowrap; } }
 .sacadas-page .sacadas-hero-grid h1 em { display:block; }
+.sacadas-kora-col { width:100%; min-width:0; }
 .sacadas-kora-top { width:100%; min-width:0; position:relative; color:var(--box-ink); }
 .sacadas-kora-top iframe { width:100%; border-radius:28px; }
 .sacadas-kora-fallback { padding:36px; border:1px solid var(--box-line); border-radius:28px; background:white; box-shadow:0 24px 64px rgb(0 0 0 / .15); }
@@ -90,7 +91,7 @@
 }
 @media(max-width:899px) {
  .sacadas-page .sacadas-hero-grid { grid-template-columns:1fr; gap:44px; }
- .sacadas-kora-top { max-width:560px; }
+ .sacadas-kora-col { max-width:560px; }
  .sacadas-page .sacadas-hero-grid h1 { font-size:clamp(36px,6.4vw,54px); }
  .sacadas-gallery-contact,.sacadas-process-foot { flex-direction:column; align-items:flex-start; gap:24px; }
  .sacadas-gallery-contact { align-items:center; text-align:center; }

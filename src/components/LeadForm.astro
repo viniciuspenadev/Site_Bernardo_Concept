@@ -1,5 +1,6 @@
 ---
 import { leadServices } from '../data/lead-form';
+import { privacidadePath } from '../data/privacidade';
 import { whatsappLink, site } from '../data/site';
 import Icon from './Icon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
@@ -76,7 +77,7 @@ const fallbackMessage = 'Olá! Tentei enviar o formulário do site e não conseg
       <div class="consent-row">
         <input id="lead-consentimento" name="consentimento" type="checkbox" required aria-describedby="erro-consentimento" />
         <label class="text-sm font-light leading-relaxed text-primary-100" for="lead-consentimento">
-          Autorizo a {site.name} a usar os dados enviados para entrar em contato comigo sobre este orçamento, conforme a Lei Geral de Proteção de Dados (LGPD). *
+          Autorizo a {site.name} a usar os dados enviados para entrar em contato comigo sobre este orçamento, conforme a Lei Geral de Proteção de Dados (LGPD) e a <a href={privacidadePath} target="_blank" rel="noopener" class="underline underline-offset-4">Política de Privacidade</a>. *
         </label>
       </div>
       <p class="field-error" id="erro-consentimento" role="alert">É necessário autorizar o contato para enviarmos o orçamento.</p>
@@ -96,7 +97,7 @@ const fallbackMessage = 'Olá! Tentei enviar o formulário do site e não conseg
     <span data-submit-label>Solicitar orçamento</span>
   </button>
 
-  <p class="mt-4 text-center text-xs font-light text-primary-200">Respondemos em até 1 hora útil. Seus dados não são compartilhados com terceiros.</p>
+  <p class="mt-4 text-center text-xs font-light text-primary-200">Respondemos em até 1 hora útil. Não vendemos os seus dados.</p>
 
   <div class="form-status" data-form-status data-tone="error" role="alert" aria-live="assertive">
     <Icon name="alert" class="w-5 h-5 shrink-0" />

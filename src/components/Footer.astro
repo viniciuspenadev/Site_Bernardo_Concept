@@ -7,6 +7,7 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
 // viram borrao. O lockup completo esta em logo-branco.png, se preferir.
 import bdhLogo from '../assets/bluedigitalhub/logo-branco-wordmark.png';
 import { serviceGroups } from '../data/content';
+import { privacidadePath } from '../data/privacidade';
 import {
   site, navigation, nap, openingHours, addressLine, telHref, whatsappLink,
 } from '../data/site';
@@ -135,6 +136,7 @@ const tituloLocal = temEndereco ? 'Nossa Fábrica' : 'Atendimento';
           <p>{nap.legalName}{nap.legalName && nap.taxId ? ' · ' : ''}{nap.taxId && `CNPJ ${nap.taxId}`}</p>
         )}
         <p>© {ano} {site.name}. Todos os direitos reservados.</p>
+        <p><a href={privacidadePath} class="footer-link inline-block py-1 underline underline-offset-4">Política de Privacidade</a></p>
       </div>
 
       <a

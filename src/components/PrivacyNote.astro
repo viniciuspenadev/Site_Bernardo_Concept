@@ -1,0 +1,11 @@
+---
+import { privacidadePath } from '../data/privacidade';
+
+// Aviso curto para os formulários do Kora, que não trazem aviso próprio. Precisa ficar FORA do
+// bloco data-kora-form: ao abrir, o Kora esconde tudo o que está dentro dele.
+interface Props { tone?: 'light' | 'dark'; }
+const { tone = 'light' } = Astro.props;
+---
+<p class:list={['mt-4 text-center text-xs leading-relaxed', tone === 'dark' ? 'text-white' : 'text-secondary-600']}>
+  Usamos os seus dados para responder ao seu pedido. Veja a <a href={privacidadePath} target="_blank" rel="noopener" class="underline underline-offset-4">Política de Privacidade</a>.
+</p>

@@ -7,6 +7,7 @@ import CurvedProjectGallery from '../components/CurvedProjectGallery.astro';
 import BoxObrasGallery from '../components/BoxObrasGallery.astro';
 import BoxContactFeature from '../components/BoxContactFeature.astro';
 import Footer from '../components/Footer.astro';
+import PrivacyNote from '../components/PrivacyNote.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import premium from '../assets/tecnoglass/portfolio/box-premium-v1.png';
 import heroWide from '../assets/tecnoglass/hero/box-ambiente-desktop-v1.png';
@@ -64,6 +65,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
       <div class="box-project-intro"><p class="box-kicker">Vamos trazer para o seu espaço?</p><h2 id="box-project-title">Seu banheiro.<br /><em>Seu ponto de partida.</em></h2><p>{kora.formBox ? 'Conte um pouco do que você imagina. A nossa equipe recebe o seu pedido e chama você no WhatsApp.' : 'Conte um pouco do que você imagina. Suas escolhas acompanham a mensagem para a nossa equipe no WhatsApp.'}</p><p class="box-project-note">Tem uma foto ou as medidas aproximadas?<br />Envie na conversa. Isso ajuda a entender o ambiente.</p></div>
       <!-- Formulário do Kora ("Orçamento box", data/kora.ts). O f.js põe o formulário aqui quando ele
            abre; até lá — e se não abrir — ficam as 3 perguntas que levam ao WhatsApp. -->
+      <div class="min-w-0">
       <div class="box-kora-form" data-kora-form={kora.formBox || undefined} data-title="Orçamento de box para banheiro">
       <form class="box-project-form" data-box-form>
         <fieldset><legend><span>01</span> Em que momento está o seu projeto?</legend><div class="box-radio-row"><label><input type="radio" name="momento" value="Instalação nova" checked /><span>Instalação nova</span></label><label><input type="radio" name="momento" value="Trocar o box atual" /><span>Trocar o box atual</span></label></div></fieldset>
@@ -72,6 +74,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [
         <a class="box-button" href={contact} data-box-quote data-servico="box-projeto" target="_blank" rel="noopener"><WhatsAppIcon class="w-5 h-5" />Conversar sobre meu projeto <span aria-hidden="true">↗</span></a>
         <p class="box-small">Você será direcionado ao WhatsApp. O envio da mensagem é feito por você.</p>
       </form>
+      </div>
+      <PrivacyNote />
       </div>
       {kora.formBox && <script is:inline async src={`${kora.url}/f.js`}></script>}
     </section>

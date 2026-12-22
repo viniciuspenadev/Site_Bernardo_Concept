@@ -9,6 +9,7 @@ import HeroPhoto from '../components/HeroPhoto.astro';
 import WhatsAppCta from '../components/WhatsAppCta.astro';
 import CurvedProjectGallery from '../components/CurvedProjectGallery.astro';
 import LeadForm from '../components/LeadForm.astro';
+import PrivacyNote from '../components/PrivacyNote.astro';
 import KoraForm from '../components/sacadas/KoraForm.astro';
 import Icon from '../components/Icon.astro';
 import heroWide from '../assets/tecnoglass/sacadas/sacada-fechada-desktop-v1.jpg';
@@ -54,8 +55,11 @@ const obras = sacadasObras.map(obra => ({
         <p class="box-project-note">Tem fotos ou medidas aproximadas?<br />Envie na conversa. O padrão do condomínio também ajuda a orientar o projeto.</p>
         <WhatsAppCta class="mt-8" servico="sacadas-guiado" message={sacadasMensagens.geral} label="Prefiro falar pelo WhatsApp" />
       </div>
+      <div class="min-w-0">
       <div id="orcamento-projeto" class="sacadas-project-form" data-kora-form={kora.formSacadas || undefined} data-title="Orçamento de envidraçamento de sacada — seu projeto">
         <LeadForm servicos={sacadasServicosFormulario} servicoPadrao="Envidraçamento de sacada" class="sacadas-lead-form" />
+      </div>
+      <PrivacyNote />
       </div>
     </section>
     {/* Etapas (10/12/2026): no computador a seção fica parada na tela enquanto a rolagem corre a

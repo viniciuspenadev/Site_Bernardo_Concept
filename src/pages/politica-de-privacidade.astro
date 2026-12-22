@@ -1,0 +1,152 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { site, nap, addressLine, contactHref } from '../data/site';
+import { privacidadeAtualizadaEm, privacidadeSeo } from '../data/privacidade';
+
+const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Privacidade: pedido sobre meus dados')}`;
+const secoes = [
+  { id: 'responsavel', titulo: 'Quem cuida dos seus dados' },
+  { id: 'dados', titulo: 'Quais dados coletamos' },
+  { id: 'uso', titulo: 'Para que usamos' },
+  { id: 'compartilhamento', titulo: 'Com quem compartilhamos' },
+  { id: 'cookies', titulo: 'Cookies e anúncios' },
+  { id: 'prazo', titulo: 'Por quanto tempo guardamos' },
+  { id: 'direitos', titulo: 'Seus direitos' },
+  { id: 'seguranca', titulo: 'Segurança' },
+  { id: 'mudancas', titulo: 'Mudanças nesta política' },
+];
+const titulo = (id: string) => secoes.find(secao => secao.id === id)?.titulo;
+
+const usos = [
+  { fim: 'Responder ao seu pedido, preparar o orçamento e combinar a medição.', base: 'Atender a um pedido seu antes de um contrato (art. 7º, V). Nos formulários com caixa de autorização, também o seu consentimento (art. 7º, I).' },
+  { fim: 'Executar o serviço contratado, emitir documentos e prestar garantia.', base: 'Cumprir o contrato e as obrigações legais (art. 7º, V e II).' },
+  { fim: 'Entender como o site é usado e quais anúncios trazem contatos.', base: 'Legítimo interesse em melhorar o site e a divulgação (art. 7º, IX). Você pode se opor.' },
+  { fim: 'Proteger o site contra envios automáticos e fraudes.', base: 'Legítimo interesse em manter o site seguro (art. 7º, IX).' },
+];
+const armazenados = [
+  { nome: '_ga e _ga_…', dono: 'Google Analytics', para: 'Contar visitas e entender o uso das páginas.', prazo: 'Até 2 anos' },
+  { nome: '_gcl_au e _gcl_ls', dono: 'Google Ads', para: 'Saber se um anúncio gerou um contato.', prazo: '90 dias' },
+  { nome: 'tg_gclid', dono: 'Este site', para: 'Lembrar qual anúncio trouxe você, se você chegou por um.', prazo: '90 dias' },
+  { nome: 'kora_gclick', dono: 'Kora', para: 'Ligar o seu contato ao anúncio, se você chegou por um.', prazo: '90 dias' },
+  { nome: 'kora_visitor_id', dono: 'Kora', para: 'Reconhecer o mesmo navegador no atendimento.', prazo: 'Até você limpar os dados do navegador' },
+];
+const direitos = [
+  'confirmar se temos dados seus e receber uma cópia;',
+  'corrigir dados incompletos, errados ou desatualizados;',
+  'pedir que dados desnecessários sejam apagados, bloqueados ou anonimizados;',
+  'pedir a portabilidade dos seus dados;',
+  'saber com quem compartilhamos os seus dados;',
+  'retirar o seu consentimento e pedir a exclusão dos dados ligados a ele;',
+  'se opor a um uso com o qual não concorda.',
+];
+const h2 = 'text-2xl md:text-3xl font-serif text-primary-900 leading-tight mb-5';
+const link = 'text-primary-600 underline underline-offset-4 hover:text-primary-900';
+---
+<Layout title={privacidadeSeo.title} description={privacidadeSeo.description} includeStructuredData={false}>
+  <Navbar />
+  <main id="conteudo" class="bg-white">
+    <header class="bg-primary-900 pt-36 pb-16 lg:pt-44 lg:pb-20">
+      <div class="container mx-auto px-6 lg:px-12">
+        <h1 class="text-4xl md:text-6xl font-serif text-white leading-tight">Política de Privacidade</h1>
+        <p class="mt-6 max-w-2xl text-lg font-light leading-relaxed text-primary-100">Como a {site.name} cuida dos dados de quem visita o site ou pede um orçamento, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+        <p class="mt-6 text-sm text-primary-200">Atualizada em {privacidadeAtualizadaEm}</p>
+      </div>
+    </header>
+
+    <div class="container mx-auto px-6 lg:px-12 py-16 lg:py-24 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20">
+      <nav aria-label="Assuntos desta política" class="hidden lg:block">
+        <ol class="sticky top-28 space-y-3 text-sm">
+          {secoes.map(secao => <li><a href={`#${secao.id}`} class="text-secondary-600 hover:text-primary-900 hover:underline underline-offset-4">{secao.titulo}</a></li>)}
+        </ol>
+      </nav>
+
+      <div class="max-w-3xl space-y-14 text-base leading-relaxed text-secondary-800">
+        <div class="rounded-3xl bg-primary-50 p-7 md:p-9">
+          <h2 class="text-xl font-semibold text-primary-900 mb-4">Em resumo</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Usamos os seus dados para responder ao seu pedido e preparar o orçamento.</li>
+            <li>Não vendemos os seus dados.</li>
+            <li>Usamos ferramentas do Google para medir visitas e anúncios.</li>
+            <li>Você pode pedir para ver, corrigir ou apagar os seus dados pelo e-mail <a href={mailHref} class={`${link} [overflow-wrap:anywhere]`}>{site.email}</a>.</li>
+          </ul>
+        </div>
+
+        <section id="responsavel" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('responsavel')}</h2>
+          <p>A responsável pelos dados é a {nap.legalName}, CNPJ {nap.taxId}, com atendimento em {addressLine}.</p>
+          <p class="mt-4">Para qualquer assunto sobre privacidade, escreva para <a href={mailHref} class={`${link} [overflow-wrap:anywhere]`}>{site.email}</a> ou chame no <a href={contactHref} class={link} target="_blank" rel="noopener" data-servico="privacidade">WhatsApp {site.phoneDisplay}</a>.</p>
+        </section>
+
+        <section id="dados" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('dados')}</h2>
+          <p><strong class="font-semibold text-primary-900">Dados que você informa.</strong> Nos formulários e nas conversas por WhatsApp, telefone ou e-mail: nome, telefone, cidade ou bairro, serviço desejado e o que mais você contar sobre o projeto, como medidas e fotos do local.</p>
+          <p class="mt-4"><strong class="font-semibold text-primary-900">Dados de navegação.</strong> Ao visitar o site: páginas vistas, botões clicados, tipo de aparelho e navegador, endereço IP, localização aproximada e a origem da visita, incluindo o código do anúncio do Google, se você chegou por um.</p>
+          <p class="mt-4">Não pedimos documentos, dados bancários nem dados sensíveis pelos formulários do site. Por favor, não envie esse tipo de informação por eles.</p>
+        </section>
+
+        <section id="uso" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('uso')}</h2>
+          <p>A LGPD pede um motivo previsto em lei para cada uso. Estes são os nossos:</p>
+          <dl class="mt-6 divide-y divide-secondary-200 border-y border-secondary-200">
+            {usos.map(uso => <div class="py-5"><dt class="font-semibold text-primary-900">{uso.fim}</dt><dd class="mt-1 text-secondary-600">{uso.base}</dd></div>)}
+          </dl>
+        </section>
+
+        <section id="compartilhamento" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('compartilhamento')}</h2>
+          <p>Compartilhamos dados só com quem nos ajuda a atender você e a manter o site:</p>
+          <ul class="mt-4 list-disc pl-5 space-y-2">
+            <li><strong class="font-semibold text-primary-900">Google:</strong> planilha e e-mail em que recebemos os pedidos, medição de visitas (Analytics) e de anúncios (Ads). Veja a <a class={link} href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">política do Google</a>.</li>
+            <li><strong class="font-semibold text-primary-900">BlueDigitalHub:</strong> agência que cuida do site e do Kora, a plataforma que recebe parte dos formulários e organiza o atendimento.</li>
+            <li><strong class="font-semibold text-primary-900">WhatsApp (Meta):</strong> quando você escolhe falar com a gente por lá. Veja a <a class={link} href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">política do WhatsApp</a>.</li>
+            <li><strong class="font-semibold text-primary-900">Hospedagem do site:</strong> empresa que mantém o site no ar.</li>
+            <li><strong class="font-semibold text-primary-900">Autoridades:</strong> quando a lei ou uma ordem judicial exigir.</li>
+          </ul>
+          <p class="mt-4">Algumas dessas empresas, como Google e Meta, podem guardar dados em servidores fora do Brasil, seguindo as regras da LGPD para esse envio.</p>
+        </section>
+
+        <section id="cookies" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('cookies')}</h2>
+          <p>Cookies são pequenos arquivos guardados no seu navegador. Além deles, o site usa a memória do próprio navegador. É isto que fica guardado:</p>
+          <ul class="mt-6 divide-y divide-secondary-200 border-y border-secondary-200">
+            {armazenados.map(item => (
+              <li class="py-4 sm:grid sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6">
+                <p><strong class="font-semibold text-primary-900">{item.nome}</strong><span class="block text-sm text-secondary-600">{item.dono}</span></p>
+                <p class="mt-1 sm:mt-0">{item.para}<span class="block text-sm text-secondary-600">{item.prazo}</span></p>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6">Você pode apagar ou bloquear tudo isso nas configurações do navegador, e o site continua funcionando. Também pode <a class={link} href="https://tools.google.com/dlpage/gaoptout?hl=pt-BR" target="_blank" rel="noopener noreferrer">desativar o Google Analytics</a> e <a class={link} href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">escolher quais anúncios o Google mostra a você</a>.</p>
+        </section>
+
+        <section id="prazo" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('prazo')}</h2>
+          <p>Guardamos os dados do seu pedido enquanto forem necessários para o atendimento e o orçamento. Se você fechar o serviço, guardamos pelo prazo do contrato, da garantia e das obrigações legais e fiscais. Depois disso, os dados são apagados ou anonimizados.</p>
+          <p class="mt-4">Você pode pedir a exclusão antes. Nesse caso, só mantemos o que a lei obrigar.</p>
+        </section>
+
+        <section id="direitos" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('direitos')}</h2>
+          <p>Pela LGPD, você pode, de graça:</p>
+          <ul class="mt-4 list-disc pl-5 space-y-2">{direitos.map(direito => <li>{direito}</li>)}</ul>
+          <p class="mt-4">Para isso, escreva para <a href={mailHref} class={`${link} [overflow-wrap:anywhere]`}>{site.email}</a>. Podemos pedir uma confirmação de identidade, para não entregar os seus dados a outra pessoa. Respondemos nos prazos previstos na lei.</p>
+          <p class="mt-4">Se achar que o seu pedido não foi bem atendido, você também pode procurar a <a class={link} href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">Autoridade Nacional de Proteção de Dados (ANPD)</a>.</p>
+        </section>
+
+        <section id="seguranca" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('seguranca')}</h2>
+          <p>O site usa conexão segura (HTTPS), e o acesso aos pedidos fica com quem cuida do atendimento e da manutenção do site. Nenhum sistema é totalmente livre de riscos. Se houver um incidente que possa trazer risco ou dano relevante a você, avisaremos você e a ANPD, como manda a lei.</p>
+          <p class="mt-4">O site é voltado a adultos, e não coletamos de propósito dados de crianças e adolescentes.</p>
+        </section>
+
+        <section id="mudancas" class="scroll-mt-28">
+          <h2 class={h2}>{titulo('mudancas')}</h2>
+          <p>Podemos atualizar esta política quando o site ou a lei mudar. A versão que vale é a desta página, com a data da última atualização no topo.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
