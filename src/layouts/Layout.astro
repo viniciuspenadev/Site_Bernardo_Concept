@@ -55,7 +55,9 @@ const canonical = seo.baseUrl ? new URL(Astro.url.pathname, `${seo.baseUrl}/`).h
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="robots" content={robots} />
     {includeStructuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
   </head>
   <body class="antialiased min-h-screen bg-secondary-50 text-secondary-900 selection:bg-primary-200 selection:text-secondary-900">

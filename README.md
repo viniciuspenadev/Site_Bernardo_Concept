@@ -31,6 +31,7 @@ A build gera o site estático em `dist/`. Não há servidor React/Next.js em pro
 - `src/data/sacadas.ts`: textos, orçamento guiado e dúvidas da landing page de sacadas.
 - `src/data/sacadas-obras.ts` e `src/assets/tecnoglass/sacadas/obras/`: fotos reais e legendas do portfólio de sacadas.
 - `src/components/Brand.astro`: logo oficial (desde 04/12/2026). Arquivos em `src/assets/tecnoglass/logo/`: `logo-b-tecnoglass-original.webp` (enviado pelo cliente, já sem fundo), `-cor.png` (recortado) e `-branco.png` (para fundos escuros: topo do cabeçalho e rodapé).
+- `public/favicon.ico`, `public/favicon-192.png` e `public/apple-touch-icon.png`: ícone do site, com o "B" recortado do logo oficial (desde 22/12/2026).
 - `src/assets/tecnoglass/`: fotografias originais da fachada e do portão, enviadas pelo cliente.
 - `src/assets/tecnoglass/hero/`: versões desktop e mobile de cada slide do hero. Proveniência de cada arquivo em `docs/HERO-IMAGENS.md`.
 - `docs/reference-images/`: arquivo das fotos da base anterior, fora dos arquivos públicos e da build.
